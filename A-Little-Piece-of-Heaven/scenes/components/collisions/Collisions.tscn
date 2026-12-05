@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://d2rarxsfd0x66"]
+
+[ext_resource type="Script" uid="uid://cyylohksduthf" path="res://scripts/lighting/room_occluders.gd" id="1_thes6"]
+
+[node name="Collisions" type="StaticBody2D" unique_id=777511862 node_paths=PackedStringArray("background", "direct_light_blockers")]
+script = ExtResource("1_thes6")
+background = NodePath("")
+direct_light_blockers = [NodePath(""), NodePath(""), NodePath(""), NodePath("")]

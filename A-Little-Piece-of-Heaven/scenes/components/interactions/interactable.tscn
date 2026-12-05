@@ -1,0 +1,92 @@
+[gd_scene format=3 uid="uid://bnnxputvly8o5"]
+
+[ext_resource type="Script" uid="uid://cnuo6p44dkbin" path="res://scripts/interactions/interactable.gd" id="1_3fd5x"]
+[ext_resource type="Texture2D" uid="uid://b7lvri2a1080m" path="res://assets/sprites/effects/Brilho_Bolinha_Spritesheet.png" id="2_uxf6u"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_uxf6u"]
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_wryh4"]
+light_mode = 1
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_m6nmy"]
+atlas = ExtResource("2_uxf6u")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_enro3"]
+atlas = ExtResource("2_uxf6u")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lj160"]
+atlas = ExtResource("2_uxf6u")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1j2hf"]
+atlas = ExtResource("2_uxf6u")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bprvj"]
+atlas = ExtResource("2_uxf6u")
+region = Rect2(128, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_w74ft"]
+atlas = ExtResource("2_uxf6u")
+region = Rect2(160, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6g17v"]
+atlas = ExtResource("2_uxf6u")
+region = Rect2(192, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1gf74"]
+atlas = ExtResource("2_uxf6u")
+region = Rect2(224, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_2py4y"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_m6nmy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_enro3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lj160")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1j2hf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bprvj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_w74ft")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6g17v")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1gf74")
+}],
+"loop": 1,
+"name": &"glow",
+"speed": 6.0
+}]
+
+[node name="Interactable" type="Area2D" unique_id=1576935617]
+collision_layer = 0
+monitorable = false
+script = ExtResource("1_3fd5x")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1136025393]
+shape = SubResource("RectangleShape2D_uxf6u")
+
+[node name="InteractionGlow" type="AnimatedSprite2D" parent="." unique_id=361420723]
+z_index = 10
+texture_filter = 1
+material = SubResource("CanvasItemMaterial_wryh4")
+position = Vector2(0, -45)
+scale = Vector2(0.65, 0.65)
+sprite_frames = SubResource("SpriteFrames_2py4y")
+animation = &"glow"
+frame_progress = 0.5878314
+speed_scale = 0.6

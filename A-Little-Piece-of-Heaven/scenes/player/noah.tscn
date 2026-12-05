@@ -1,0 +1,23 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/characters/noah.gd" id="1_noah"]
+[ext_resource type="Material" path="res://resources/materials/room_surface_lighting.tres" id="2_lighting"]
+
+[sub_resource type="RectangleShape2D" id="DogCollision"]
+size = Vector2(40, 20)
+
+[node name="Noah" type="CharacterBody2D"]
+motion_mode = 1
+collision_layer = 1
+collision_mask = 1
+script = ExtResource("1_noah")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+texture_filter = 1
+material = ExtResource("2_lighting")
+scale = Vector2(0.8, 0.8)
+offset = Vector2(0, -72)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -8)
+shape = SubResource("DogCollision")

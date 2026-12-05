@@ -1,0 +1,32 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/characters/character_shadow.gd" id="1_script"]
+[ext_resource type="Shader" path="res://resources/shaders/character_shadow.gdshader" id="2_shadow"]
+
+[sub_resource type="ShaderMaterial" id="GroundMaterial"]
+resource_local_to_scene = true
+shader = ExtResource("2_shadow")
+
+[sub_resource type="Gradient" id="ShadowGradient"]
+offsets = PackedFloat32Array(0, 0.28, 0.56, 0.82, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0.89, 1, 1, 1, 0.55, 1, 1, 1, 0.12, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="ShadowTexture"]
+gradient = SubResource("ShadowGradient")
+width = 128
+height = 128
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[node name="SombraNoChao" type="Node2D" groups=["character_shadow_casters"]]
+texture_filter = 2
+script = ExtResource("1_script")
+
+[node name="Contato" type="Sprite2D" parent="."]
+z_as_relative = false
+z_index = -2
+visible = false
+self_modulate = Color(0.15, 0.06, 0.09, 0.53)
+material = SubResource("GroundMaterial")
+texture = SubResource("ShadowTexture")

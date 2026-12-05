@@ -1,0 +1,295 @@
+[gd_scene format=4 uid="uid://djcnr1l371ta1"]
+
+[ext_resource type="PackedScene" uid="uid://7wwpe5noydka" path="res://scenes/levels/_shared/room_level_base.tscn" id="1_d70oa"]
+[ext_resource type="Texture2D" uid="uid://cuxsx5f70eexx" path="res://assets/textures/environments/first_floor/kitchen/kitchen.png" id="2_fb7xw"]
+[ext_resource type="Shader" uid="uid://bt6n5p7o82jfr" path="res://resources/shaders/room_shadow_lighting.gdshader" id="3_wg13a"]
+[ext_resource type="Texture2D" uid="uid://b6s5nv2p1hbto" path="res://assets/sprites/characters/oliver/casual/sanity_100/Oliver_Spritesheet.png" id="4_kjy3s"]
+[ext_resource type="PackedScene" path="res://scenes/props/room_transition_portal.tscn" id="5_1qr4r"]
+[ext_resource type="PackedScene" path="res://scenes/props/room_arrival_marker.tscn" id="6_fuxdg"]
+[ext_resource type="PackedScene" uid="uid://d2rarxsfd0x66" path="res://scenes/components/collisions/Collisions.tscn" id="7_11i1v"]
+[ext_resource type="PackedScene" path="res://scenes/components/collisions/Collider.tscn" id="8_nyosn"]
+[ext_resource type="PackedScene" path="res://scenes/components/collisions/Occlusion_Collider.tscn" id="9_irtbx"]
+[ext_resource type="PackedScene" path="res://scenes/props/Luz_Eletrica.tscn" id="10_ss5qr"]
+[ext_resource type="PackedScene" uid="uid://octsppq0peqg" path="res://scenes/props/Luz_Vela.tscn" id="11_r8nj1"]
+[ext_resource type="PackedScene" uid="uid://bnnxputvly8o5" path="res://scenes/components/interactions/interactable.tscn" id="12_w552m"]
+[ext_resource type="Script" uid="uid://cvxvkhe0n83o3" path="res://scripts/interactions/memory_interactable.gd" id="13_33u2a"]
+[ext_resource type="Texture2D" uid="uid://b7lvri2a1080m" path="res://assets/sprites/effects/Brilho_Bolinha_Spritesheet.png" id="14_d82tc"]
+[ext_resource type="Script" uid="uid://h21gf4np0qqw" path="res://scripts/interactions/anna_memory_conversation.gd" id="15_pbjwc"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_d70oa"]
+shader = ExtResource("3_wg13a")
+shader_parameter/source_count = 5
+shader_parameter/source_positions = PackedVector4Array(-148, -359, -148, -359, 344, -366, 344, -366, 637, -134, 637, -134, 189, 162, 189, 162, -306, -340, -306, -340, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/source_shadow_offsets = PackedVector2Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/source_properties = PackedVector4Array(435.2, 435.2, 6, 1, 435.2, 435.2, 6, 1, 435.2, 435.2, 6, 1, 435.2, 435.2, 6, 1, 435.2, 435.2, 6, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/source_energies = PackedFloat32Array(1.9, 1.9, 1.9, 1.9, 1.9, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/receive_furniture_shadows = false
+shader_parameter/caster_count = 1
+shader_parameter/caster_atlas_a = ExtResource("4_kjy3s")
+shader_parameter/caster_poses = PackedVector4Array(-435.99997, 221, 331.776, 246, 0, 0, 0, 0)
+shader_parameter/caster_regions = PackedVector4Array(1792, 1440, 128, 146, 0, 0, 0, 0)
+
+[sub_resource type="RectangleShape2D" id="story_RectangleShape2D_roefs"]
+size = Vector2(160, 176)
+
+[sub_resource type="RectangleShape2D" id="story_RectangleShape2D_r8jv7"]
+size = Vector2(142, 258)
+
+[sub_resource type="CanvasItemMaterial" id="story_CanvasItemMaterial_cdrct"]
+light_mode = 1
+
+[sub_resource type="AtlasTexture" id="story_AtlasTexture_m6nmy"]
+atlas = ExtResource("14_d82tc")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="story_AtlasTexture_enro3"]
+atlas = ExtResource("14_d82tc")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="story_AtlasTexture_lj160"]
+atlas = ExtResource("14_d82tc")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="story_AtlasTexture_1j2hf"]
+atlas = ExtResource("14_d82tc")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="story_AtlasTexture_bprvj"]
+atlas = ExtResource("14_d82tc")
+region = Rect2(128, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="story_AtlasTexture_w74ft"]
+atlas = ExtResource("14_d82tc")
+region = Rect2(160, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="story_AtlasTexture_6g17v"]
+atlas = ExtResource("14_d82tc")
+region = Rect2(192, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="story_AtlasTexture_1gf74"]
+atlas = ExtResource("14_d82tc")
+region = Rect2(224, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="story_SpriteFrames_c3q10"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("story_AtlasTexture_m6nmy")
+}, {
+"duration": 1.0,
+"texture": SubResource("story_AtlasTexture_enro3")
+}, {
+"duration": 1.0,
+"texture": SubResource("story_AtlasTexture_lj160")
+}, {
+"duration": 1.0,
+"texture": SubResource("story_AtlasTexture_1j2hf")
+}, {
+"duration": 1.0,
+"texture": SubResource("story_AtlasTexture_bprvj")
+}, {
+"duration": 1.0,
+"texture": SubResource("story_AtlasTexture_w74ft")
+}, {
+"duration": 1.0,
+"texture": SubResource("story_AtlasTexture_6g17v")
+}, {
+"duration": 1.0,
+"texture": SubResource("story_AtlasTexture_1gf74")
+}],
+"loop": 1,
+"name": &"glow",
+"speed": 6.0
+}]
+
+[sub_resource type="RectangleShape2D" id="story_anna_reach"]
+size = Vector2(190, 122)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_r8jv7"]
+size = Vector2(200.5, 140.75)
+
+[node name="Kitchen" unique_id=804346141 instance=ExtResource("1_d70oa")]
+floor_name = "first_floor"
+room_name = "kitchen"
+background_texture = ExtResource("2_fb7xw")
+spawn_position = Vector2(0, 5000)
+
+[node name="Background" parent="." index="0" unique_id=1979414162]
+material = SubResource("ShaderMaterial_d70oa")
+texture = ExtResource("2_fb7xw")
+
+[node name="Oliver" parent="." index="2" unique_id=1657657662]
+position = Vector2(-435.99997, 221)
+scale = Vector2(1.6, 1.6)
+speed = 165.0
+
+[node name="Anna" parent="." index="3" unique_id=641112456]
+position = Vector2(-1208, -97)
+scale = Vector2(1.6, 1.6)
+speed = 165.0
+
+[node name="ToMainStaircase" parent="." index="5" unique_id=1792528200 instance=ExtResource("5_1qr4r")]
+position = Vector2(-688, 457)
+destination_scene_path = "res://scenes/levels/first_floor/main_staircase/level.tscn"
+destination_marker_id = &"from_kitchen"
+source_room_id = &"kitchen"
+requires_interaction = true
+collider_size = Vector2(260, 10)
+
+[node name="FromMainStaircase" parent="." index="6" unique_id=407891410 instance=ExtResource("6_fuxdg")]
+position = Vector2(-648, 359)
+marker_id = &"from_main_staircase"
+arrival_from_room_id = &"main_staircase"
+
+[node name="ToGarageWorkshop" parent="." index="7" unique_id=1281650497 instance=ExtResource("5_1qr4r")]
+position = Vector2(-1553, 430)
+destination_scene_path = "res://scenes/levels/first_floor/garage_workshop/level.tscn"
+destination_marker_id = &"from_kitchen"
+source_room_id = &"kitchen"
+requires_interaction = true
+collider_size = Vector2(260, 10)
+
+[node name="Collisions" parent="." index="8" unique_id=777511862 instance=ExtResource("7_11i1v")]
+position = Vector2(-58, -231)
+
+[node name="middle_table" parent="Collisions" index="0" unique_id=128678700 instance=ExtResource("8_nyosn")]
+polygon = PackedVector2Array(-206, 374.5, 304, 374.5, 326, 476.5, 320, 478.5, 320, 620.5, 220, 620.5, 222, 664.5, 204, 666.5, 196, 622.5, 124, 622.5, 120, 664.5, 104, 666.5, 100, 622.5, -8, 622.5, -2, 664.5, -18, 666.5, -28, 622.5, -94, 622.5, -104, 666.5, -122, 666.5, -118, 622.5, -218, 622.5, -224, 480.5, -230, 478.5)
+
+[node name="OcclusionCollider2D" parent="Collisions/middle_table" index="0" unique_id=866510493 instance=ExtResource("9_irtbx")]
+position = Vector2(-135, 335)
+
+[node name="CollisionPolygon2D" parent="Collisions/middle_table/OcclusionCollider2D" index="0"]
+polygon = PackedVector2Array(-62, -42, -61, -44, -58, -45, 9.348526, -45.000004, 19, -54, 26, -58, 32, -60, 36, -61, 34, -64, 31, -68, 30, -70, 28, -71, 25, -72, 21, -72, 25, -74, 29, -75, 33, -76, 37, -76, 41, -76, 44, -75, 44, -77, 42, -80, 40, -83, 45, -82, 51, -82, 53, -81, 53, -86, 50, -95, 51, -97, 53, -94, 58, -94, 60, -92, 63, -93, 66, -90, 71, -84, 70.52584, -88.25083, 73, -90, 73, -93, 76, -93, 75.239494, -95.646805, 77, -97, 78, -100, 80, -97, 86, -92, 88, -88, 89.53553, -91.012054, 93, -93, 97, -93, 100, -90, 100.35979, -93.07704, 104, -95, 107, -95, 111, -92, 110.70831, -89.43376, 112, -90, 114.980354, -93.16708, 119, -95, 124, -101, 126, -96, 129, -93, 131, -89, 135.1254, -92.171814, 140, -94, 149, -96, 148, -93, 149, -82, 146.18552, -74.85843, 156, -77, 166, -75, 175, -71, 166, -69, 160, -58, 173, -53, 180.9439, -45, 433, -45, 435, -43, 437, -40, 467, 114, -91, 111)
+
+[node name="Collider" parent="Collisions" index="1" unique_id=559239077 instance=ExtResource("8_nyosn")]
+visible = false
+position = Vector2(-689, 645)
+polygon = PackedVector2Array(-81, -882, 1586, -885, 1583, 63, 1510, -17, 1502, -7, 1490, 3, 1468, 4, 1446, -2, 1442, -15, 1432, -30, 1431, -43, 1364, -43, 1222.7994, -359.16644, 235.88, -360.68738, 230, -351, 32, -352, 18, -237, 0, -193, 98, -194, 95, -175, 87, -150, 77, -141, 66, -136, 55, -133, 43, -134, 30, -136, 16, -142, 7, -160, -66, 56, -86, 55)
+
+[node name="OcclusionCollider2D" parent="Collisions/Collider" index="0" unique_id=488382384 instance=ExtResource("9_irtbx")]
+position = Vector2(81, -193)
+
+[node name="CollisionPolygon2D" parent="Collisions/Collider/OcclusionCollider2D" index="0"]
+polygon = PackedVector2Array(-80, -48, -27, -108, -15.354454, -107.024216, -11, -111, -5, -110, -11, -106, 9, -106, 1, -109, -1, -113, -1, -119, 1, -126, 4, -132, 7, -138, 4, -141, -4, -133, -6, -124, -4, -113, -10, -115, -16, -122, -21, -115, -83, -44, -122, -76, -127, -151, -101, -171, -79, -179, -46, -127, -42.202927, -126.41583, -43, -157, -39, -156, -38, -126, -32, -138, -22, -148, -19, -147, -20, -143, -29, -135, -33, -125, -23.11715, -126.99546, -18.00895, -128.02686, -19, -131, -19, -142, -19, -144, -19, -147, -32, -154, -43, -158, -43, -168, -38, -177, -40, -180, -46, -175, -48, -168, -48, -156, -60, -162, -56, -173, -51, -181, -45.750507, -184.92899, -47, -186, -56.680084, -182.94313, -61, -177, -63, -170, -61, -160, -72, -169, -80, -181, -77, -185, -70, -190, -57, -193, -56.833, -194.33601, -64, -196, -73, -196, -81, -190, -87, -181, -88, -199, -80, -203, -68, -203, -56, -201, -63, -207, -68, -208, -74, -209, -80, -208, -86, -203, -85, -210, -78, -217, -72, -220, -66, -220, -60, -219, -55, -216, -50, -212, -46, -204, -45, -219, -42, -226, -38, -231, -33, -233, -28, -233, -31, -231, -35, -227, -34, -220, -32.188255, -219.63763, -30, -228, -24, -234, -17, -234, -11, -233, -10, -230, -16, -230, -22, -226, -24, -218, -17, -225, -6, -229, 0, -224, 4, -221, 7, -217, 1, -221, -9, -220, -16, -211, -6, -214, 2, -215, 8, -213, 11, -210, 13, -206, 13, -198, 10, -202, 7, -205, 1, -207, -9, -204, 0, -203, 8, -199, 13, -194, 13, -185, 9, -190, 3, -193, -14, -199, -28.401237, -195.61682, -27, -194, -21, -192, -14, -189, -8, -179, -16, -186, -24, -186, -26, -183, -16, -179, -8, -175, 11, -183, 21, -187, 30, -187, 40, -181, 32, -183, 27, -181, 18, -173, 20, -173, 32, -172, 21, -169, 16, -160, 19, -159, 25, -165, 28, -168, 32, -170, 41, -170, 45, -168, 50, -165, 53, -162, 54, -158, 51, -161, 49, -162, 45, -163, 40, -163, 35, -163, 26, -158, 23.572426, -153.26897, 25, -152, 30, -152, 42, -156, 54, -156, 59, -153, 63, -146, 65, -138, 58, -145, 53, -147, 42, -148, 34, -144, 36, -141, 56, -139, 63, -135, 67, -131, 66, -116, 63, -122, 59, -125, 53, -129, 46, -128, 46, -125, 54.06582, -121.55675, 61, -117, 64, -112, 62, -105, 61, -95, 60, -94, 57, -97, 45, -99, 40, -101, 38, -107, 37, -123, 36, -125, 33, -125, 31, -120, 31, -108, 33, -104, 36, -101, 37, -98, 33, -99, 28, -100, 24, -101, 20, -106, 20, -121, 23, -131, 21, -134, 16, -132, 13, -122, 13, -111, 16, -101, 11, -104, 13, -97, 0, -94, -3, -90, 4.0071564, -85.43798, 12, -89, 20, -97, 30, -99, 39, -96, 51, -81, 53, -75, 54, -62, 48, -67, 42, -70, 32.079826, -72.273056, 32.59221, -68.89136, 45, -48, 32, -57, 24, -58, 41, -46, 42, -37, 41, -32, 40, -20, 23, -41, 20.545303, -40.59733, 20, -31, 8, -42, 5, -35, 9, -30, 13.654785, -19.167648, 16, -10, 17, -1, 14, 20, 6, 43, 1, 48, -80, 48)
+
+[node name="Luz_Eletrica" parent="." index="9" unique_id=1394476443 instance=ExtResource("10_ss5qr")]
+position = Vector2(-148, -359)
+
+[node name="Luz_Eletrica2" parent="." index="10" unique_id=1596406764 instance=ExtResource("10_ss5qr")]
+position = Vector2(344, -366)
+
+[node name="Luz_Eletrica3" parent="." index="11" unique_id=1119713335 instance=ExtResource("10_ss5qr")]
+position = Vector2(637, -134)
+
+[node name="Luz" parent="." index="12" unique_id=973490530 instance=ExtResource("11_r8nj1")]
+position = Vector2(189, 162)
+
+[node name="Luz2" parent="." index="13" unique_id=215973410 instance=ExtResource("11_r8nj1")]
+position = Vector2(-306, -340)
+
+[node name="BasementKeyInteraction" parent="." index="14" unique_id=1576935617 instance=ExtResource("12_w552m")]
+position = Vector2(249, -23)
+event_id = &"collect_basement_key"
+interaction_text = "Pegar"
+required_flag = &"phone_call_received"
+blocked_flag = &"basement_key_collected"
+
+[node name="CollisionShape2D" parent="BasementKeyInteraction" index="0" unique_id=1136025393]
+position = Vector2(-43, 28)
+shape = SubResource("story_RectangleShape2D_roefs")
+
+[node name="InteractionGlow" parent="BasementKeyInteraction" index="1" unique_id=361420723]
+position = Vector2(-17, -28)
+
+[node name="RecipeMemory" type="Area2D" parent="." index="15" unique_id=718642536]
+position = Vector2(409, -248)
+collision_layer = 0
+script = ExtResource("13_33u2a")
+memory_id = &"pumpkin_tortei"
+monologue = "Tortei de abóbora...
+Fazia tempo que ela não preparava isso.
+Gostava de fazer a massa à mão. Dizia que comprar pronta tirava metade da graça.
+Eu costumava reclamar da quantidade de farinha que ficava espalhada pela bancada.
+Mas sempre repetia o prato.
+Ela tinha o costume de modificar as receitas e anotar tudo nas margens.
+...
+\"Colocar menos noz-moscada. Oliver percebeu da última vez.\"
+Nem lembrava de ter comentado isso.
+Ela prestava atenção nessas pequenas coisas."
+interaction_text = "Observar livro de receitas"
+required_flag = &"anna_found"
+blocked_flag = &"pumpkin_tortei_unlocked"
+glow_offset = Vector2(-110, 100)
+prompt_offset = Vector2(-250, 15)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RecipeMemory" index="0" unique_id=1009127657]
+position = Vector2(-50, 247)
+shape = SubResource("story_RectangleShape2D_r8jv7")
+
+[node name="InteractionGlow" type="AnimatedSprite2D" parent="RecipeMemory" index="1" unique_id=1075071823]
+z_index = 10
+texture_filter = 1
+material = SubResource("story_CanvasItemMaterial_cdrct")
+position = Vector2(-294, 216)
+scale = Vector2(0.65, 0.65)
+sprite_frames = SubResource("story_SpriteFrames_c3q10")
+animation = &"glow"
+speed_scale = 0.6
+
+[node name="AnnaMemoryConversation" parent="." index="16" unique_id=1913659681 instance=ExtResource("12_w552m")]
+position = Vector2(514, 215)
+script = ExtResource("15_pbjwc")
+room_id = &"kitchen"
+interaction_text = "Conversar com Anna"
+one_shot = false
+show_glow = false
+
+[node name="CollisionShape2D" parent="AnnaMemoryConversation" index="0" unique_id=1136025393]
+shape = SubResource("story_anna_reach")
+
+[node name="FreezerMemory" parent="." index="17" unique_id=2090366126 instance=ExtResource("12_w552m")]
+position = Vector2(-280, 30)
+script = ExtResource("13_33u2a")
+memory_id = &"freezer_heart"
+monologue = "Leite, ovos, farinha, alecrim...
+Ela ainda faz essas listas à mão.
+Nunca se acostumou a usar o celular para isso.
+Engraçado. Metade dessas coisas já está na despensa.
+Deixa eu ver o que tem no congelador...
+Mas que diabos é isso?
+Um coração?
+Por que ela guardaria um coração inteiro no congelador?
+Deve ser de boi... Talvez tenha comprado para alguma receita.
+Espera um pouco.
+É bem menor do que eu imaginava.
+Os vasos ainda estão praticamente intactos.
+Dá para distinguir as artérias, a gordura acumulada na parte superior... Até os pequenos vasos na superfície.
+Os cortes são estranhamente precisos.
+Não parece algo que simplesmente arrancaram de um animal no abatedouro.
+E está embalado separadamente, sem etiqueta, sem data de validade, sem identificação de procedência.
+Em que diabos de frigorífico ela conseguiu isso?
+Nem me lembro de Anna gostar de comer coração.
+Na verdade, ela sempre teve certa aversão a preparar vísceras.
+Talvez seja para alguma daquelas receitas estranhas que ela encontra na internet.
+Ou talvez eu esteja tentando encontrar uma explicação para algo que simplesmente não faz sentido.
+...
+É só um coração de boi, Oliver.
+Fecha essa porcaria."
+preview_image = null
+preview_title = ""
+interaction_text = "Inspecionar geladeira"
+required_flag = &"anna_found"
+blocked_flag = &"freezer_heart_unlocked"
+glow_offset = Vector2(-320, -220)
+glow_scale = 0.8
+prompt_offset = Vector2(-275, 25)
+
+[node name="CollisionShape2D" parent="FreezerMemory" index="0" unique_id=1136025393]
+position = Vector2(-345.25, 48.625)
+shape = SubResource("RectangleShape2D_r8jv7")
+
+[editable path="Collisions/middle_table/OcclusionCollider2D"]
+[editable path="Collisions/Collider/OcclusionCollider2D"]
+[editable path="BasementKeyInteraction"]
+[editable path="AnnaMemoryConversation"]
+[editable path="FreezerMemory"]

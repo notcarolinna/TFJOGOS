@@ -1,0 +1,4 @@
+[gd_scene format=3]
+
+[node name="Collider" type="CollisionPolygon2D"]
+polygon = PackedVector2Array(-80, -48, 80, -48, 80, 48, -80, 48)

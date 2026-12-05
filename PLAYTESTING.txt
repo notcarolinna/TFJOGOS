@@ -1,0 +1,31 @@
+A Little Piece of Heaven — Relatório de Playtesting
+1. Feedback dos participantes
+Juliana
+Percebeu uma evolução na qualidade gráfica do jogo e avaliou positivamente a presença de trilhas sonoras e quebra-cabeças. Gostou da iluminação dinâmica, porém apontou que os ambientes estavam excessivamente escuros, dificultando a exploração.
+
+Laura Klippel
+Identificou um problema na orientação visual do personagem, que voltava a olhar para a câmera ao interromper sua movimentação, em vez de permanecer na última direção. Também relatou dificuldades para identificar as portas devido à baixa iluminação e considerou a velocidade de movimentação muito lenta.
+
+Giovani
+Assim como Laura, apontou o problema de orientação do personagem ao interromper a movimentação. Também relatou dificuldades para identificar as portas e as passagens entre os ambientes.
+Demonstrou preferência pela ausência de indicadores de pontos de interesse (POIs), além de considerar o jogo interessante e intrigante.
+
+
+2. Melhorias realizadas após o playtesting
+Com base nos feedbacks recebidos, foram realizadas alterações visando melhorar a jogabilidade, a experiência do usuário e a ambientação do jogo.
+Aspecto	Melhoria realizada	Status
+Iluminação	Ajuste da luminosidade dos ambientes, preservando a atmosfera de suspense.	Concluído
+Movimentação	Aumento da velocidade de deslocamento do personagem.	Concluído
+Orientação do personagem	Manutenção da última direção para a qual o personagem estava olhando ao interromper a movimentação.	Concluído
+Ambientação sonora	Adição do som de crepitação da fogueira na sala de jogos.	Concluído
+Ambientação sonora	Adição do som de goteira no corredor do porão.	Concluído
+Identificação das portas	Implementação de recursos visuais para facilitar a identificação das passagens entre ambientes.	Melhoria futura
+
+3. Melhorias futuras
+A identificação das portas e das passagens entre os cômodos permanece como uma melhoria prevista para versões futuras. Pretende-se desenvolver uma solução visual que facilite a navegação sem comprometer a imersão, a atmosfera de suspense e a proposta de exploração do jogo.
+
+A utilização de indicadores deverá ser avaliada cuidadosamente, considerando também a preferência manifestada pela ausência de sinalizações explícitas nos pontos de interesse.
+4. Considerações finais
+O playtesting permitiu identificar problemas de usabilidade, movimentação e legibilidade visual que poderiam comprometer a experiência do jogador. A partir dos feedbacks, foram realizados ajustes que tornaram a exploração mais fluida e confortável, preservando a identidade visual e narrativa do projeto.
+
+Além das correções solicitadas pelos participantes, foram acrescentados novos efeitos sonoros ambientais, contribuindo para o polimento do protótipo final e a imersão do jogador.

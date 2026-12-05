@@ -1,0 +1,219 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/ui/demo/demo_menu.gd" id="1_menu"]
+[ext_resource type="Texture2D" path="res://assets/ui/demo/demo_background.png" id="2_background"]
+[ext_resource type="FontFile" path="res://assets/fonts/CrimsonText-Regular.ttf" id="3_font"]
+
+[sub_resource type="FontVariation" id="ItalicFont"]
+base_font = ExtResource("3_font")
+variation_transform = Transform2D(1, 0, -0.17, 1, 0, 0)
+
+[sub_resource type="FontVariation" id="TrackedFont"]
+base_font = ExtResource("3_font")
+spacing_glyph = 12
+
+[sub_resource type="StyleBoxFlat" id="ButtonNormal"]
+bg_color = Color(0.095, 0.043, 0.027, 0.97)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.66, 0.36, 0.17, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+corner_detail = 2
+shadow_color = Color(0.05, 0.019, 0.012, 0.85)
+shadow_size = 6
+shadow_offset = Vector2(0, 4)
+
+[sub_resource type="StyleBoxFlat" id="ButtonHover"]
+bg_color = Color(0.20, 0.09, 0.046, 0.98)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.85, 0.54, 0.29, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+corner_detail = 2
+
+[sub_resource type="StyleBoxFlat" id="ButtonPressed"]
+bg_color = Color(0.135, 0.054, 0.030, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.73, 0.41, 0.21, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+corner_detail = 2
+
+[sub_resource type="StyleBoxFlat" id="ButtonFocus"]
+draw_center = false
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.96, 0.7, 0.42, 0.95)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+corner_detail = 2
+
+[sub_resource type="Theme" id="MenuTheme"]
+default_font = ExtResource("3_font")
+default_font_size = 41
+Button/colors/font_color = Color(0.90, 0.72, 0.55, 1)
+Button/colors/font_hover_color = Color(1, 0.85, 0.66, 1)
+Button/colors/font_focus_color = Color(0.97, 0.81, 0.63, 1)
+Button/colors/font_pressed_color = Color(1, 0.87, 0.72, 1)
+Button/styles/normal = SubResource("ButtonNormal")
+Button/styles/hover = SubResource("ButtonHover")
+Button/styles/pressed = SubResource("ButtonPressed")
+Button/styles/focus = SubResource("ButtonFocus")
+Label/colors/font_color = Color(0.88, 0.69, 0.53, 1)
+
+[node name="DemoMenu" type="CanvasLayer" groups=["demo_menu"]]
+layer = 90
+script = ExtResource("1_menu")
+
+[node name="Screen" type="ColorRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.043, 0.021, 0.013, 1)
+
+[node name="Letterbox" type="AspectRatioContainer" parent="Screen"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+ratio = 1.7777778
+
+[node name="Artwork" type="Control" parent="Screen/Letterbox"]
+layout_mode = 2
+mouse_filter = 2
+theme = SubResource("MenuTheme")
+
+[node name="Background" type="TextureRect" parent="Screen/Letterbox/Artwork"]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("2_background")
+expand_mode = 1
+
+[node name="Title" type="Label" parent="Screen/Letterbox/Artwork"]
+layout_mode = 1
+anchor_left = 0.17
+anchor_top = 0.028
+anchor_right = 0.83
+anchor_bottom = 0.296
+mouse_filter = 2
+theme_override_constants/line_spacing = -20
+theme_override_fonts/font = SubResource("ItalicFont")
+theme_override_font_sizes/font_size = 143
+text = "A Little Piece\nof Heaven"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="EndingText" type="Control" parent="Screen/Letterbox/Artwork"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Heading" type="Label" parent="Screen/Letterbox/Artwork/EndingText"]
+layout_mode = 1
+anchor_left = 0.18
+anchor_top = 0.416
+anchor_right = 0.82
+anchor_bottom = 0.506
+mouse_filter = 2
+theme_override_fonts/font = SubResource("TrackedFont")
+theme_override_font_sizes/font_size = 82
+text = "FIM DA DEMO"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Tagline" type="Label" parent="Screen/Letterbox/Artwork/EndingText"]
+layout_mode = 1
+anchor_left = 0.17
+anchor_top = 0.532
+anchor_right = 0.83
+anchor_bottom = 0.588
+mouse_filter = 2
+theme_override_fonts/font = SubResource("ItalicFont")
+theme_override_font_sizes/font_size = 43
+text = "Algumas portas ainda não deveriam ser abertas."
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Thanks" type="Label" parent="Screen/Letterbox/Artwork/EndingText"]
+layout_mode = 1
+anchor_left = 0.22
+anchor_top = 0.669
+anchor_right = 0.78
+anchor_bottom = 0.719
+mouse_filter = 2
+theme_override_font_sizes/font_size = 43
+text = "Obrigada por jogar."
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ActionCenter" type="CenterContainer" parent="Screen/Letterbox/Artwork"]
+layout_mode = 1
+anchor_left = 0.20
+anchor_top = 0.748
+anchor_right = 0.80
+anchor_bottom = 0.849
+mouse_filter = 2
+
+[node name="Actions" type="HBoxContainer" parent="Screen/Letterbox/Artwork/ActionCenter"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 28
+
+[node name="StartDemo" type="Button" parent="Screen/Letterbox/Artwork/ActionCenter/Actions"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(375, 74)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+text = "Iniciar demo"
+
+[node name="ReturnToMenu" type="Button" parent="Screen/Letterbox/Artwork/ActionCenter/Actions"]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(375, 74)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+text = "Voltar ao menu"
+
+[node name="RestartDemo" type="Button" parent="Screen/Letterbox/Artwork/ActionCenter/Actions"]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(375, 74)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+text = "Reiniciar demo"

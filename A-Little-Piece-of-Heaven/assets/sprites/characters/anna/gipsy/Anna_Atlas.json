@@ -1,0 +1,62 @@
+{
+  "character": "Anna",
+  "cell": {
+    "width": 128,
+    "height": 360
+  },
+  "anchor": {
+    "x": 64,
+    "y": 288
+  },
+  "reference_height": 132,
+  "filter": "nearest",
+  "body": "Anna_Spritesheet.png",
+  "eyes": {
+    "open": "Anna_Olhos_Abertos.png",
+    "closed": "Anna_Olhos_Fechados.png",
+    "mode": "overlay",
+    "visible_in": [
+      "walk_right",
+      "walk_left",
+      "walk_front",
+      "idle"
+    ]
+  },
+  "animations": {
+    "walk_right": {
+      "row": 0,
+      "frames": 16,
+      "frame_ms": 80,
+      "fps": 12.5,
+      "loop": true
+    },
+    "walk_left": {
+      "row": 1,
+      "frames": 16,
+      "frame_ms": 80,
+      "fps": 12.5,
+      "loop": true
+    },
+    "walk_front": {
+      "row": 2,
+      "frames": 16,
+      "frame_ms": 80,
+      "fps": 12.5,
+      "loop": true
+    },
+    "walk_back": {
+      "row": 3,
+      "frames": 16,
+      "frame_ms": 80,
+      "fps": 12.5,
+      "loop": true
+    },
+    "idle": {
+      "row": 4,
+      "frames": 16,
+      "frame_ms": 80,
+      "fps": 12.5,
+      "loop": true
+    }
+  }
+}

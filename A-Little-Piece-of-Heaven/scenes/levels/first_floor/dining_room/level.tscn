@@ -1,0 +1,343 @@
+[gd_scene format=4 uid="uid://d05ajenp1yl6i"]
+
+[ext_resource type="PackedScene" uid="uid://7wwpe5noydka" path="res://scenes/levels/_shared/room_level_base.tscn" id="1_base"]
+[ext_resource type="Texture2D" uid="uid://da1frkxb5xqww" path="res://assets/textures/environments/first_floor/dining_room/dining_room.png" id="2_background"]
+[ext_resource type="Shader" uid="uid://bt6n5p7o82jfr" path="res://resources/shaders/room_shadow_lighting.gdshader" id="3_pib7g"]
+[ext_resource type="Texture2D" uid="uid://b6s5nv2p1hbto" path="res://assets/sprites/characters/oliver/casual/sanity_100/Oliver_Spritesheet.png" id="4_i2ywa"]
+[ext_resource type="PackedScene" path="res://scenes/props/room_transition_portal.tscn" id="4_portal"]
+[ext_resource type="PackedScene" path="res://scenes/props/room_arrival_marker.tscn" id="5_arrival"]
+[ext_resource type="PackedScene" uid="uid://octsppq0peqg" path="res://scenes/props/Luz_Vela.tscn" id="10_u3mh8"]
+[ext_resource type="PackedScene" path="res://scenes/props/Luz_Eletrica.tscn" id="11_3b2co"]
+[ext_resource type="PackedScene" uid="uid://d2rarxsfd0x66" path="res://scenes/components/collisions/Collisions.tscn" id="12_collisions"]
+[ext_resource type="PackedScene" path="res://scenes/components/collisions/Occlusion_Collider.tscn" id="13_occlusion"]
+[ext_resource type="Script" uid="uid://bd80i1gfgaei" path="res://scripts/lighting/editor_geometry_guides.gd" id="14_geometry_guides"]
+[ext_resource type="Texture2D" uid="uid://c8ydirc2v5qhn" path="res://assets/textures/environments/first_floor/dining_room/dining_table_cutout.png" id="16_table_cutout"]
+[ext_resource type="Texture2D" uid="uid://oshm5afj1al4" path="res://assets/textures/environments/first_floor/dining_room/back_left_chair_cutout.png" id="17_back_left_chair_cutout"]
+[ext_resource type="Texture2D" uid="uid://d15x4vic3sn8v" path="res://assets/textures/environments/first_floor/dining_room/back_right_chair_cutout.png" id="18_back_right_chair_cutout"]
+[ext_resource type="Texture2D" uid="uid://du0po2s5727fd" path="res://assets/textures/environments/first_floor/dining_room/left_chair_cutout.png" id="19_left_chair_cutout"]
+[ext_resource type="Texture2D" uid="uid://78kflpi52s5t" path="res://assets/textures/environments/first_floor/dining_room/right_chair_cutout.png" id="20_right_chair_cutout"]
+[ext_resource type="Texture2D" uid="uid://tv3g346s6etq" path="res://assets/textures/environments/first_floor/dining_room/front_left_chair_cutout.png" id="21_front_left_chair_cutout"]
+[ext_resource type="Texture2D" uid="uid://cu7xrhkw53n4y" path="res://assets/textures/environments/first_floor/dining_room/front_right_chair_cutout.png" id="22_front_right_chair_cutout"]
+[ext_resource type="Texture2D" uid="uid://b7bdy8dkwvwy0" path="res://assets/textures/environments/first_floor/dining_room/left_plant_foliage_cutout.png" id="23_left_plant_foliage_cutout"]
+[ext_resource type="Texture2D" uid="uid://djimna3m0jvnd" path="res://assets/textures/environments/first_floor/dining_room/right_plant_foliage_cutout.png" id="25_right_plant_foliage_cutout"]
+[ext_resource type="Texture2D" uid="uid://dbc1thmodo8n1" path="res://assets/textures/environments/first_floor/dining_room/right_plant_pot_cutout.png" id="26_right_plant_pot_cutout"]
+[ext_resource type="PackedScene" uid="uid://bnnxputvly8o5" path="res://scenes/components/interactions/interactable.tscn" id="story_8_sueuw"]
+[ext_resource type="Script" uid="uid://h21gf4np0qqw" path="res://scripts/interactions/anna_memory_conversation.gd" id="story_anna_talk"]
+[ext_resource type="Script" uid="uid://cvxvkhe0n83o3" path="res://scripts/interactions/memory_interactable.gd" id="story_memory"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_st5sa"]
+shader = ExtResource("3_pib7g")
+shader_parameter/source_count = 5
+shader_parameter/source_positions = PackedVector4Array(-750, -332, -750, -332, 114, -420, 114, -420, 41, 65, 41, 65, 502, -273, 502, -273, 748, -339, 748, -339, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/source_shadow_offsets = PackedVector2Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/source_properties = PackedVector4Array(435.2, 435.2, 6, 1, 435.2, 435.2, 6, 1, 435.2, 435.2, 6, 1, 435.2, 435.2, 6, 1, 435.2, 435.2, 6, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/source_energies = PackedFloat32Array(1.9, 1.9, 1.9, 1.9, 1.9, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/receive_furniture_shadows = true
+shader_parameter/caster_count = 1
+shader_parameter/caster_atlas_a = ExtResource("4_i2ywa")
+shader_parameter/caster_poses = PackedVector4Array(0, 0, 269.568, 246, 0, 0, 0, 0)
+shader_parameter/caster_regions = PackedVector4Array(1408, 1440, 128, 146, 0, 0, 0, 0)
+
+[sub_resource type="RectangleShape2D" id="story_RectangleShape2D_ygamh"]
+size = Vector2(220, 217.5)
+
+[sub_resource type="RectangleShape2D" id="story_anna_reach"]
+size = Vector2(190, 122)
+
+[sub_resource type="RectangleShape2D" id="story_shape_hydrangea_painting"]
+size = Vector2(102, 78)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_m3mgb"]
+size = Vector2(329, 194)
+
+[node name="DiningRoom" unique_id=594796807 instance=ExtResource("1_base")]
+floor_name = "first_floor"
+room_name = "dining_room"
+background_texture = ExtResource("2_background")
+spawn_position = Vector2(0, 5000)
+
+[node name="Background" parent="." index="0" unique_id=1979414162]
+material = SubResource("ShaderMaterial_st5sa")
+texture = ExtResource("2_background")
+
+[node name="Oliver" parent="." index="2" unique_id=1657657662]
+scale = Vector2(1.3, 1.3)
+speed = 165.0
+
+[node name="Anna" parent="." index="3" unique_id=641112456]
+scale = Vector2(1.3, 1.3)
+speed = 165.0
+
+[node name="ToLivingRoom" parent="." index="5" unique_id=2019108263 instance=ExtResource("4_portal")]
+position = Vector2(-652, 445)
+destination_scene_path = "res://scenes/levels/first_floor/living_room/level.tscn"
+destination_marker_id = &"from_dining_room"
+source_room_id = &"dining_room"
+requires_interaction = true
+collider_size = Vector2(150, 10)
+
+[node name="FromLivingRoom" parent="." index="6" unique_id=1240570328 instance=ExtResource("5_arrival")]
+position = Vector2(-649, 385)
+marker_id = &"from_living_room"
+arrival_from_room_id = &"living_room"
+
+[node name="ToMainStaircase" parent="." index="7" unique_id=1221914331 instance=ExtResource("4_portal")]
+position = Vector2(780, 46)
+destination_scene_path = "res://scenes/levels/first_floor/main_staircase/level.tscn"
+destination_marker_id = &"from_dining_room"
+source_room_id = &"dining_room"
+requires_interaction = true
+collider_size = Vector2(10, 122)
+
+[node name="FromMainStaircase" parent="." index="8" unique_id=2068740335 instance=ExtResource("5_arrival")]
+position = Vector2(743, 45)
+marker_id = &"from_main_staircase"
+arrival_from_room_id = &"main_staircase"
+
+[node name="Luz" parent="." index="9" unique_id=1386275713 instance=ExtResource("10_u3mh8")]
+position = Vector2(-750, -332)
+
+[node name="Luz_Eletrica" parent="." index="10" unique_id=1035479668 instance=ExtResource("11_3b2co")]
+position = Vector2(114, -420)
+
+[node name="Luz2" parent="." index="11" unique_id=1844236512 instance=ExtResource("10_u3mh8")]
+position = Vector2(41, 65)
+
+[node name="Luz3" parent="." index="12" unique_id=802251454 instance=ExtResource("10_u3mh8")]
+position = Vector2(502, -273)
+
+[node name="Luz4" parent="." index="13" unique_id=999432486 instance=ExtResource("10_u3mh8")]
+position = Vector2(748, -339)
+
+[node name="Collisions" parent="." index="14" unique_id=192470712 node_paths=PackedStringArray("background", "direct_light_blockers") instance=ExtResource("12_collisions")]
+background = NodePath("../Background")
+direct_light_blockers = [NodePath("Wall_North"), NodePath("Wall_West"), NodePath("Wall_East_Upper"), NodePath("Wall_East_Lower"), NodePath("Wall_South_Left"), NodePath("Wall_South_Right")]
+receive_furniture_shadows = true
+
+[node name="Wall_North" type="CollisionPolygon2D" parent="Collisions" index="0" unique_id=1937318637]
+polygon = PackedVector2Array(-807, -138.5, -800, -468, 837, -473, 835, -121.5, -807, -121.5)
+
+[node name="Wall_West" type="CollisionPolygon2D" parent="Collisions" index="1" unique_id=298978657]
+polygon = PackedVector2Array(-807, -127.5, -791, -127.5, -791, 431.5, -807, 431.5)
+
+[node name="Wall_East_Upper" type="CollisionPolygon2D" parent="Collisions" index="2" unique_id=1418833867]
+polygon = PackedVector2Array(817, -127.5, 835, -127.5, 835, -39.5, 817, -39.5)
+
+[node name="Wall_East_Lower" type="CollisionPolygon2D" parent="Collisions" index="3" unique_id=1861125041]
+polygon = PackedVector2Array(817, 119.5, 835, 119.5, 835, 441.5, 817, 441.5)
+
+[node name="Wall_South_Left" type="CollisionPolygon2D" parent="Collisions" index="4" unique_id=203027091]
+polygon = PackedVector2Array(-807, 425.5, -737, 425.5, -737, 441.5, -807, 441.5)
+
+[node name="Wall_South_Right" type="CollisionPolygon2D" parent="Collisions" index="5" unique_id=188130852]
+polygon = PackedVector2Array(-567, 425.5, 835, 425.5, 835, 441.5, -567, 441.5)
+
+[node name="DrinksCabinet" type="CollisionPolygon2D" parent="Collisions" index="6" unique_id=321183339]
+polygon = PackedVector2Array(-685, -149.5, -377, -149.5, -377, -125.5, -685, -125.5)
+
+[node name="WindowSeat" type="CollisionPolygon2D" parent="Collisions" index="7" unique_id=1718182495]
+polygon = PackedVector2Array(-334, -144.5, -29, -144.5, -29, -123.5, -334, -123.5)
+
+[node name="OcclusionCollider2D" parent="Collisions/WindowSeat" index="0" unique_id=203570389 instance=ExtResource("13_occlusion")]
+background = NodePath("../../../Background")
+depth_offset = -1.0
+
+[node name="Sideboard" type="CollisionPolygon2D" parent="Collisions" index="8" unique_id=896539114]
+polygon = PackedVector2Array(312, -148.5, 684, -148.5, 684, -124.5, 312, -124.5)
+
+[node name="DiningTable" type="CollisionPolygon2D" parent="Collisions" index="9" unique_id=40873283]
+polygon = PackedVector2Array(-255, -36.5, 233, -36.5, 233, 175.5, 220, 178.5, 220, 264.5, 195, 264.5, 195, 177.5, -214, 177.5, -214, 264.5, -238, 264.5, -238, 177.5, -255, 175.5)
+
+[node name="OcclusionCollider2D" parent="Collisions/DiningTable" index="0" unique_id=1184928122 instance=ExtResource("13_occlusion")]
+background = NodePath("../../../Background")
+cutout_texture = ExtResource("16_table_cutout")
+cutout_texture_origin = Vector2(578, 432)
+depth_offset = -2.0
+
+[node name="BackLeftChair" type="CollisionPolygon2D" parent="Collisions" index="10" unique_id=1382769900]
+polygon = PackedVector2Array(-170, -50.5, -56, -50.5, -56, -35.5, -170, -35.5)
+
+[node name="OcclusionCollider2D" parent="Collisions/BackLeftChair" index="0" unique_id=618975060 instance=ExtResource("13_occlusion")]
+background = NodePath("../../../Background")
+cutout_texture = ExtResource("17_back_left_chair_cutout")
+cutout_texture_origin = Vector2(660, 367)
+depth_offset = -1.0
+
+[node name="BackRightChair" type="CollisionPolygon2D" parent="Collisions" index="11" unique_id=1231414141]
+polygon = PackedVector2Array(31, -50.5, 154, -50.5, 154, -35.5, 31, -35.5)
+
+[node name="OcclusionCollider2D" parent="Collisions/BackRightChair" index="0" unique_id=1624176747 instance=ExtResource("13_occlusion")]
+background = NodePath("../../../Background")
+cutout_texture = ExtResource("18_back_right_chair_cutout")
+cutout_texture_origin = Vector2(862, 367)
+depth_offset = -1.0
+
+[node name="LeftChair" type="CollisionPolygon2D" parent="Collisions" index="12" unique_id=107940905]
+polygon = PackedVector2Array(-325, 185.5, -248, 185.5, -248, 210.5, -325, 210.5)
+
+[node name="OcclusionCollider2D" parent="Collisions/LeftChair" index="0" unique_id=1747016453 instance=ExtResource("13_occlusion")]
+background = NodePath("../../../Background")
+cutout_texture = ExtResource("19_left_chair_cutout")
+cutout_texture_origin = Vector2(490, 468)
+depth_offset = -1.0
+
+[node name="SeatContour" type="CollisionPolygon2D" parent="Collisions/LeftChair/OcclusionCollider2D" index="1" unique_id=765422714]
+polygon = PackedVector2Array(-313, 58.5, -263, 57.5, -254, 62.5, -251, 74.5, -252, 132.5, -257, 141.5, -305, 139.5, -314, 130.5, -315, 72.5)
+
+[node name="BackLegContour" type="CollisionPolygon2D" parent="Collisions/LeftChair/OcclusionCollider2D" index="2" unique_id=191138603]
+polygon = PackedVector2Array(-325, 112.5, -307, 115.5, -306, 205.5, -312, 210.5, -321, 206.5)
+
+[node name="FrontLegContour" type="CollisionPolygon2D" parent="Collisions/LeftChair/OcclusionCollider2D" index="3" unique_id=287003783]
+polygon = PackedVector2Array(-265, 131.5, -250, 133.5, -247, 206.5, -254, 210.5, -262, 206.5)
+
+[node name="RightChair" type="CollisionPolygon2D" parent="Collisions" index="13" unique_id=2021069169]
+polygon = PackedVector2Array(227, 185.5, 310, 185.5, 310, 210.5, 227, 210.5)
+
+[node name="OcclusionCollider2D" parent="Collisions/RightChair" index="0" unique_id=5803718 instance=ExtResource("13_occlusion")]
+background = NodePath("../../../Background")
+cutout_texture = ExtResource("20_right_chair_cutout")
+cutout_texture_origin = Vector2(1059, 468)
+depth_offset = -1.0
+
+[node name="SeatContour" type="CollisionPolygon2D" parent="Collisions/RightChair/OcclusionCollider2D" index="1" unique_id=601185316]
+polygon = PackedVector2Array(230, 72.5, 232, 58.5, 282, 57.5, 289, 63.5, 292, 75.5, 291, 133.5, 286, 141.5, 238, 139.5, 231, 130.5)
+
+[node name="BackLegContour" type="CollisionPolygon2D" parent="Collisions/RightChair/OcclusionCollider2D" index="2" unique_id=992681472]
+polygon = PackedVector2Array(283, 112.5, 299, 115.5, 300, 205.5, 294, 210.5, 285, 206.5)
+
+[node name="FrontLegContour" type="CollisionPolygon2D" parent="Collisions/RightChair/OcclusionCollider2D" index="3" unique_id=1337061692]
+polygon = PackedVector2Array(229, 131.5, 244, 133.5, 247, 206.5, 240, 210.5, 232, 206.5)
+
+[node name="FrontLeftChair" type="CollisionPolygon2D" parent="Collisions" index="14" unique_id=806612657]
+polygon = PackedVector2Array(-175, 157.5, -51, 157.5, -51, 228.5, -57, 228.5, -57, 311.5, -65, 311.5, -159, 311.5, -168, 311.5, -168, 228.5, -175, 228.5)
+
+[node name="OcclusionCollider2D" parent="Collisions/FrontLeftChair" index="0" unique_id=793327707 instance=ExtResource("13_occlusion")]
+background = NodePath("../../../Background")
+cutout_texture = ExtResource("21_front_left_chair_cutout")
+cutout_texture_origin = Vector2(658, 622)
+depth_offset = -1.0
+
+[node name="FrontRightChair" type="CollisionPolygon2D" parent="Collisions" index="15" unique_id=1323079136]
+polygon = PackedVector2Array(30, 157.5, 156, 157.5, 156, 228.5, 150, 228.5, 150, 311.5, 141, 311.5, 45, 311.5, 36, 311.5, 36, 228.5, 30, 228.5)
+
+[node name="OcclusionCollider2D" parent="Collisions/FrontRightChair" index="0" unique_id=569595210 instance=ExtResource("13_occlusion")]
+background = NodePath("../../../Background")
+cutout_texture = ExtResource("22_front_right_chair_cutout")
+cutout_texture_origin = Vector2(862, 622)
+depth_offset = -1.0
+
+[node name="LeftPlantPot" type="CollisionPolygon2D" parent="Collisions" index="16" unique_id=1484613283]
+polygon = PackedVector2Array(-774, -95.5, -764, -113.5, -750, -118.5, -713, -118.5, -696, -110.5, -687, -91.5, -688, -63.5, -695, -40.5, -709, -27.5, -728, -20.5, -749, -23.5, -765, -33.5, -773, -52.5)
+
+[node name="LeftPlantFoliage" type="CollisionPolygon2D" parent="Collisions" index="17" unique_id=917781475]
+polygon = PackedVector2Array(-817, -172.5, -803, -248.5, -767, -258.5, -746, -253.5, -725, -257.5, -701, -239.5, -693, -194.5, -655, -188.5, -650, -158.5, -657, -138.5, -681, -135.5, -705, -148.5, -713, -115.5, -743, -111.5, -761, -128.5, -782, -133.5, -817, -154.5)
+disabled = true
+
+[node name="OcclusionCollider2D" parent="Collisions/LeftPlantFoliage" index="0" unique_id=1446744465 instance=ExtResource("13_occlusion")]
+background = NodePath("../../../Background")
+cutout_texture = ExtResource("23_left_plant_foliage_cutout")
+cutout_texture_origin = Vector2(18, 211)
+depth_offset = -1.0
+
+[node name="RightPlantFoliage" type="CollisionPolygon2D" parent="Collisions" index="18" unique_id=1393560337]
+polygon = PackedVector2Array(581, -354.5, 583, -389.5, 607, -418.5, 628, -436.5, 646, -432.5, 667, -405.5, 691, -402.5, 706, -403.5, 723, -381.5, 720, -363.5, 711, -349.5, 698, -341.5, 688, -347.5, 677, -346.5, 666, -333.5, 653, -328.5, 640, -334.5, 633, -309.5, 672, -319.5, 685, -319.5, 706, -296.5, 705, -282.5, 699, -270.5, 687, -267.5, 677, -274.5, 672, -289.5, 664, -259.5, 686, -252.5, 702, -223.5, 697, -209.5, 687, -201.5, 675, -206.5, 666, -219.5, 657, -230.5, 646, -243.5, 634, -250.5, 626, -262.5, 623, -290.5, 612, -321.5, 599, -320.5, 586, -328.5)
+disabled = true
+
+[node name="OcclusionCollider2D" parent="Collisions/RightPlantFoliage" index="0" unique_id=1008694219 instance=ExtResource("13_occlusion")]
+background = NodePath("../../../Background")
+cutout_texture = ExtResource("25_right_plant_foliage_cutout")
+cutout_texture_origin = Vector2(1408, 32)
+depth_offset = -1.0
+
+[node name="RightPlantPot" type="CollisionPolygon2D" parent="Collisions" index="19" unique_id=45550500]
+polygon = PackedVector2Array(646, -271.5, 682, -272.5, 699, -265.5, 706, -252.5, 704, -233.5, 697, -217.5, 685, -204.5, 665, -198.5, 645, -203.5, 628, -216.5, 621, -233.5, 619, -252.5, 627, -265.5)
+disabled = true
+
+[node name="OcclusionCollider2D" parent="Collisions/RightPlantPot" index="0" unique_id=968380407 instance=ExtResource("13_occlusion")]
+background = NodePath("../../../Background")
+cutout_texture = ExtResource("26_right_plant_pot_cutout")
+cutout_texture_origin = Vector2(1453, 197)
+depth_offset = -1.0
+
+[node name="GeometryGuides" type="Node2D" parent="Collisions" index="20" unique_id=208044732]
+z_index = 100
+script = ExtResource("14_geometry_guides")
+wall_junction = PackedVector2Array(-807, -121.5, 835, -121.5)
+
+[node name="DrinkCabinetInteraction" parent="." index="15" unique_id=1576935617 instance=ExtResource("story_8_sueuw")]
+position = Vector2(-494, -90)
+event_id = &"inspect_drink_cabinet"
+interaction_text = "Examinar"
+required_flag = &"phone_call_received"
+blocked_flag = &"drink_cabinet_inspected"
+glow_scale = 1.0
+glow_speed = 0.8
+
+[node name="CollisionShape2D" parent="DrinkCabinetInteraction" index="0" unique_id=1136025393]
+shape = SubResource("story_RectangleShape2D_ygamh")
+
+[node name="AnnaMemoryConversation" parent="." index="16" unique_id=1596024520 instance=ExtResource("story_8_sueuw")]
+position = Vector2(-313, 253)
+script = ExtResource("story_anna_talk")
+room_id = &"dining_room"
+interaction_text = "Conversar com Anna"
+one_shot = false
+show_glow = false
+
+[node name="CollisionShape2D" parent="AnnaMemoryConversation" index="0" unique_id=1136025393]
+shape = SubResource("story_anna_reach")
+
+[node name="HydrangeaPaintingMemory" parent="." index="17" unique_id=1263939309 instance=ExtResource("story_8_sueuw")]
+position = Vector2(-64, -80)
+script = ExtResource("story_memory")
+memory_id = &"hydrangea_painting"
+monologue = "As hortênsias da Anna...
+Ela mesma pintou esse quadro. Passou dias misturando as tintas até encontrar o tom exato que queria.
+Nunca entendi muito bem a obsessão dela por essas flores. Dizia que, dependendo da terra em que cresciam, podiam mudar de cor.
+Lembro que, quando começamos a morar juntos, ela fez questão de plantar algumas no jardim.
+Eram as suas flores favoritas. Nunca precisei perguntar quais flores comprar quando queria agradá-la.
+Faz tempo que não compro flores para ela..."
+preview_image = null
+preview_title = ""
+interaction_text = "Observar quadro"
+required_flag = &"anna_found"
+blocked_flag = &"hydrangea_painting_unlocked"
+glow_offset = Vector2(183, -152)
+glow_scale = 0.8
+prompt_offset = Vector2(33, -110)
+
+[node name="CollisionShape2D" parent="HydrangeaPaintingMemory" index="0" unique_id=1136025393]
+position = Vector2(210, -20)
+shape = SubResource("story_shape_hydrangea_painting")
+
+[node name="WindowBenchMemory" parent="." index="18" unique_id=1706069010 instance=ExtResource("story_8_sueuw")]
+position = Vector2(-170, -195)
+script = ExtResource("story_memory")
+memory_id = &"window_bench"
+monologue = "Ela gostava de ficar sentada aqui no fim do dia.
+Às vezes, quando eu voltava do trabalho, conseguia vê-la pela janela antes mesmo de entrar em casa.
+Estava sempre com um livro ou uma xícara de chá.
+Dizia que gostava de ser a primeira pessoa a me ver chegar.
+Eu costumava avisá-la quando chegaria tarde, para que não precisasse me esperar.
+Mas ela insistia.
+Com o tempo, comecei a encontrar a casa em silêncio quando chegava.
+Achava bom que ela finalmente tivesse aprendido a não perder o sono por minha causa.
+...
+Nunca me ocorreu perguntar por que ela tinha parado de me esperar."
+preview_image = null
+preview_title = ""
+interaction_text = "Observar banco"
+required_flag = &"anna_found"
+blocked_flag = &"window_bench_unlocked"
+glow_offset = Vector2(-108, 70)
+glow_scale = 0.8
+prompt_offset = Vector2(-150, 25)
+
+[node name="CollisionShape2D" parent="WindowBenchMemory" index="0" unique_id=1136025393]
+position = Vector2(-39, 48)
+shape = SubResource("RectangleShape2D_m3mgb")
+
+[editable path="DrinkCabinetInteraction"]
+[editable path="AnnaMemoryConversation"]
+[editable path="HydrangeaPaintingMemory"]
+[editable path="WindowBenchMemory"]

@@ -1,0 +1,199 @@
+[gd_scene format=4 uid="uid://b7yldb4y7j420"]
+
+[ext_resource type="PackedScene" uid="uid://7wwpe5noydka" path="res://scenes/levels/_shared/room_level_base.tscn" id="1_base"]
+
+[ext_resource type="Texture2D" uid="uid://bspkj2mcowkxp" path="res://assets/textures/environments/first_floor/main_staircase/main_staircase.png" id="2_background"]
+
+[ext_resource type="Shader" uid="uid://bt6n5p7o82jfr" path="res://resources/shaders/room_shadow_lighting.gdshader" id="4_dghg6"]
+
+[ext_resource type="Texture2D" uid="uid://b6s5nv2p1hbto" path="res://assets/sprites/characters/oliver/casual/sanity_100/Oliver_Spritesheet.png" id="5_srlsw"]
+
+[ext_resource type="PackedScene" path="res://scenes/props/room_arrival_marker.tscn" id="7_jtblp"]
+
+[ext_resource type="PackedScene" path="res://scenes/components/collisions/Collider.tscn" id="8_dghg6"]
+
+[ext_resource type="PackedScene" uid="uid://d2rarxsfd0x66" path="res://scenes/components/collisions/Collisions.tscn" id="8_srlsw"]
+
+[ext_resource type="PackedScene" path="res://scenes/props/room_transition_portal.tscn" id="8_w6cr1"]
+
+[ext_resource type="PackedScene" path="res://scenes/components/collisions/Occlusion_Collider.tscn" id="11_w6cr1"]
+
+[ext_resource type="PackedScene" path="res://scenes/props/Luz_Eletrica.tscn" id="12_tq7wm"]
+
+[ext_resource type="PackedScene" uid="uid://octsppq0peqg" path="res://scenes/props/Luz_Vela.tscn" id="13_tq7wm"]
+
+[ext_resource type="PackedScene" uid="uid://bnnxputvly8o5" path="res://scenes/components/interactions/interactable.tscn" id="12_xliky"]
+
+[ext_resource type="Script" uid="uid://cvxvkhe0n83o3" path="res://scripts/interactions/memory_interactable.gd" id="13_xlplm"]
+
+[ext_resource type="Texture2D" path="res://assets/textures/interactions/amsterdam_photo.webp" id="amsterdam_photo_image"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_jtblp"]
+shader = ExtResource("4_dghg6")
+shader_parameter/source_count = 2
+shader_parameter/source_positions = PackedVector4Array(442, -60, 442, -60, 417, 19, 417, 19, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/source_shadow_offsets = PackedVector2Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/source_properties = PackedVector4Array(435.2, 435.2, 6, 1, 435.2, 435.2, 6, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/source_energies = PackedFloat32Array(1.9, 1.9, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/receive_furniture_shadows = false
+shader_parameter/caster_count = 1
+shader_parameter/caster_atlas_a = ExtResource("5_srlsw")
+shader_parameter/caster_poses = PackedVector4Array(0, 0, 290.304, 246, 0, 0, 0, 0)
+shader_parameter/caster_regions = PackedVector4Array(1152, 1440, 128, 146, 0, 0, 0, 0)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_k3gjg"]
+size = Vector2(127, 113.5)
+
+[node name="MainStaircase" unique_id=159776970 instance=ExtResource("1_base")]
+floor_name = "first_floor"
+room_name = "main_staircase"
+background_texture = ExtResource("2_background")
+spawn_position = Vector2(0, 5000)
+camera_zoom = 0.7
+
+[node name="Background" parent="." index="0" unique_id=1979414162]
+material = SubResource("ShaderMaterial_jtblp")
+texture = ExtResource("2_background")
+
+[node name="Oliver" parent="." index="2" unique_id=1657657662]
+scale = Vector2(1.4, 1.4)
+
+[node name="Anna" parent="." index="3" unique_id=641112456]
+scale = Vector2(1.4, 1.4)
+
+[node name="ToLivingRoom" parent="." index="5" unique_id=857456816 instance=ExtResource("8_w6cr1")]
+position = Vector2(-465, 408)
+destination_scene_path = "res://scenes/levels/first_floor/living_room/level.tscn"
+destination_marker_id = &"from_main_staircase"
+source_room_id = &"main_staircase"
+requires_interaction = true
+collider_size = Vector2(10, 120)
+
+[node name="FromLivingRoom" parent="." index="6" unique_id=1369103256 instance=ExtResource("7_jtblp")]
+position = Vector2(-407, 409)
+marker_id = &"from_living_room"
+arrival_from_room_id = &"living_room"
+
+[node name="ToDiningRoom" parent="." index="7" unique_id=603314894 instance=ExtResource("8_w6cr1")]
+position = Vector2(-488, -208)
+destination_scene_path = "res://scenes/levels/first_floor/dining_room/level.tscn"
+destination_marker_id = &"from_main_staircase"
+source_room_id = &"main_staircase"
+requires_interaction = true
+collider_size = Vector2(10, 130)
+
+[node name="FromDiningRoom" parent="." index="8" unique_id=133725030 instance=ExtResource("7_jtblp")]
+position = Vector2(-430, -205)
+marker_id = &"from_dining_room"
+arrival_from_room_id = &"dining_room"
+
+[node name="ToKitchen" parent="." index="9" unique_id=295347485 instance=ExtResource("8_w6cr1")]
+position = Vector2(490, -205)
+destination_scene_path = "res://scenes/levels/first_floor/kitchen/level.tscn"
+destination_marker_id = &"from_main_staircase"
+source_room_id = &"main_staircase"
+requires_interaction = true
+collider_size = Vector2(10, 130)
+
+[node name="FromKitchen" parent="." index="10" unique_id=1873713815 instance=ExtResource("7_jtblp")]
+position = Vector2(442, -204)
+marker_id = &"from_kitchen"
+arrival_from_room_id = &"kitchen"
+
+[node name="ToGarageWorkshop" parent="." index="11" unique_id=2077083160 instance=ExtResource("8_w6cr1")]
+position = Vector2(488, 384)
+destination_scene_path = "res://scenes/levels/first_floor/garage_workshop/level.tscn"
+destination_marker_id = &"from_main_staircase"
+source_room_id = &"main_staircase"
+requires_interaction = true
+collider_size = Vector2(10, 160)
+
+[node name="FromGarageWorkshop" parent="." index="12" unique_id=138493211 instance=ExtResource("7_jtblp")]
+position = Vector2(399, 385)
+marker_id = &"from_garage_workshop"
+arrival_from_room_id = &"garage_workshop"
+
+[node name="ToUpperHall" parent="." index="13" unique_id=927870230 instance=ExtResource("8_w6cr1")]
+position = Vector2(-235, -472)
+destination_scene_path = "res://scenes/levels/second_floor/upper_hall/level.tscn"
+destination_marker_id = &"from_main_staircase"
+source_room_id = &"main_staircase"
+requires_interaction = true
+collider_size = Vector2(250, 10)
+
+[node name="FromUpperHall" parent="." index="14" unique_id=2034937795 instance=ExtResource("7_jtblp")]
+position = Vector2(-246, -362)
+marker_id = &"from_upper_hall"
+arrival_from_room_id = &"upper_hall"
+
+[node name="ToFloodedStairwell" parent="." index="15" unique_id=1961327446 instance=ExtResource("8_w6cr1")]
+position = Vector2(142, -545)
+destination_scene_path = "res://scenes/levels/basement/flooded_stairwell/level.tscn"
+destination_marker_id = &"from_main_staircase"
+source_room_id = &"main_staircase"
+requires_interaction = true
+collider_size = Vector2(10, 50)
+
+[node name="FromFloodedStairwell" parent="." index="16" unique_id=169600604 instance=ExtResource("7_jtblp")]
+position = Vector2(195, -522)
+marker_id = &"from_flooded_stairwell"
+arrival_from_room_id = &"flooded_stairwell"
+
+[node name="Collisions" parent="." index="17" unique_id=777511862 instance=ExtResource("8_srlsw")]
+
+[node name="right_desk" parent="Collisions" index="0" unique_id=1726529685 instance=ExtResource("8_dghg6")]
+position = Vector2(412, 219)
+polygon = PackedVector2Array(-3, 18, -18, -12, -16, -216, 81, -214, 80, -48, 80, 48, -4, 49)
+
+[node name="OcclusionCollider2D" parent="Collisions/right_desk" index="0" unique_id=569303947 instance=ExtResource("11_w6cr1")]
+position = Vector2(-1, -207)
+
+[node name="CollisionPolygon2D" parent="Collisions/right_desk/OcclusionCollider2D" index="0"]
+polygon = PackedVector2Array(-15, -19.5, -15.8, -32.9, -13.8, -44.6, -0.3, -58.8, 1.6, -58.6, 1.5, -63, 8.9, -61.1, 11.9, -65, 11, -69.5, -2.1, -70.1, -7, -83.5, -3, -95.5, 6.9, -105, 25, -113.5, 43.2, -114.5, 61.5, -108.4, 70.8, -100.5, 75.9, -94, 80, -81.5, 77.8, -72.8, 67.2, -66.4, 58, -65.4, 59.8, -60, 68.1, -58.5, 74.1, -53.5, 78, -42.5, 77.9, -36.5, 83.2, -36.2, 84, -34, 84.2, -27.8, 78.2, -25.6, 81, 32.5, 55, 32.5, 53, 35.5, 37, 35.5, 35, 32.5, 23, 32.5, 13, 35.5, 11, 29.5, 3, 30.5, 1, 35.5, -7, 32.5, -17, 32.5)
+
+[node name="walls" parent="Collisions" index="1" unique_id=2126019911 instance=ExtResource("8_dghg6")]
+position = Vector2(-498.69006, 9.499836)
+scale = Vector2(0.13523403, 15.722656)
+polygon = PackedVector2Array(-91.026855, -49.450924, 79.04883, -49.387318, 4353.121, -49.323715, 7481.0317, -49.260113, 7473.637, -23.183096, 7473.637, 48.242496, 7333.14, 48.242496, 79.04883, 48.242496, 79.04883, 47.224854, 7333.14, 47.206543, 7333.14, -23.246698, 6534.5244, -23.183096, 6534.5244, -22.483469, 6312.6865, -22.547071, 6305.292, -23.56471, 5780.2764, -34.949554, 5758.093, -36.79403, 4397.4883, -36.921234, 4397.4883, -34.949554, 4419.6724, -33.613903, 4464.0396, -32.087444, 4427.067, -22.674276, 3983.3914, -22.674276, 3835.4998, -22.101854, 3665.424, -22.165457, 3526.288, -22.63413, 2999.9111, -22.610674, 2999.9111, -31.387815, 922.03174, -31.451418, 914.6372, -30.115767, 870.2698, -28.65291, 885.05884, -27.062847, 855.48047, -25.727196, 855.48047, -24.137133, 825.9021, -22.610674, 604.06445, -22.610674, 604.06445, -23.246698, 79.30383, -23.290375, 79.04883, 48.242496, -91.026855, 48.17889)
+
+[node name="left_desk" parent="Collisions" index="2" unique_id=1427218607 instance=ExtResource("8_dghg6")]
+position = Vector2(-407, 280)
+polygon = PackedVector2Array(-83, -277, 53, -278, 52, 47, -80, 48)
+
+[node name="OcclusionCollider2D" parent="Collisions/left_desk" index="0" unique_id=1349606647 instance=ExtResource("11_w6cr1")]
+position = Vector2(-2, -325)
+
+[node name="CollisionPolygon2D" parent="Collisions/left_desk/OcclusionCollider2D" index="0"]
+polygon = PackedVector2Array(-80, -8, -78, -11, -73, -15, -59.618546, -15.000002, -57, -19, -54, -22, -51, -23, -49.42431, -23.572973, -53, -26, -54, -28, -54, -32, -52, -36, -55.87776, -39.39304, -59, -36, -61, -37, -63, -35, -66, -35, -65, -38, -60, -43, -65.41691, -47.73979, -66, -45, -69, -44, -72, -42, -76, -42, -74, -46, -70, -46, -67.210144, -49.30887, -71.64951, -53.19332, -74, -53, -74.31966, -55.529694, -75.374214, -56.536926, -79, -54, -81, -55, -82, -57, -77.02655, -58.115112, -79, -60, -84, -59, -85, -62, -82.43445, -62.630142, -84, -64, -83, -67, -81, -66, -77.80595, -60.93748, -78, -65, -75, -65, -75, -60, -75.47574, -59.785355, -73.56242, -58.83935, -73, -62, -71, -62, -71, -59, -71.66497, -57.90119, -69.91914, -57.038002, -68, -61, -65, -60, -65.87545, -55.038677, -54.634354, -49.480747, -58.58619, -58.15136, -60, -57, -62, -58, -62, -60, -59.890434, -61.012962, -61.28501, -64.07276, -65, -64, -65, -66, -62.294125, -66.286835, -63.40818, -68.73116, -64, -68, -67, -69, -67, -72, -64.685005, -71.53261, -65.8496, -74.087814, -68, -73, -69, -75, -66.75609, -76.076706, -67.37658, -77.438126, -70, -78, -70, -81, -69, -81, -67, -81, -65.71537, -76.56687, -66, -78, -64, -79, -63, -76, -64.85124, -75.400604, -63.110542, -73.05124, -62, -75, -61, -75, -60, -74, -60, -72, -61.44231, -70.7997, -59.523422, -68.20984, -59, -69, -58, -69, -57, -68, -57, -67, -58.43189, -66.73665, -56.32197, -63.888977, -55, -64, -54, -63, -54.446556, -61.357803, -53.288322, -59.794586, -53.922195, -72.46157, -55, -73, -55, -76, -54.08049, -75.6248, -54.408875, -82.18674, -55, -81, -57, -82, -57, -84, -56, -85, -54.525303, -84.51352, -55.414017, -86.48382, -61, -86, -61, -90, -57, -90, -56, -93, -55, -94, -54, -94, -53, -92, -54.169952, -89.73429, -51, -90, -50, -88, -50, -86, -53, -85, -53.697243, -87.30501, -51.31436, -75.059235, -50, -76, -48, -76, -48, -72, -50.8208, -72.522766, -49.559464, -66.040695, -48, -72, -45, -72, -44.533318, -68.88356, -43.734592, -75.95169, -45, -77, -45, -80, -43.326916, -79.5593, -43.02341, -82.24512, -45, -83, -44, -86, -45.122795, -85.81125, -47, -89, -45, -91, -42.402527, -87.73951, -41.886887, -95.55622, -46, -97, -45, -100, -41.753117, -97.583984, -41.524376, -101.051346, -45, -105, -43, -106, -41.301647, -104.427505, -41, -109, -40, -110, -38, -109, -37.962666, -107.30223, -39, -104, -36.038666, -105.69889, -34, -106, -34, -104, -40.057976, -100.4378, -40.085884, -96.314575, -36, -100, -34, -100, -34, -97, -40.105103, -93.47424, -40.14247, -87.9533, -37, -90, -36, -87, -40.165733, -84.51636, -40.21442, -77.32384, -38, -81, -36, -81, -36, -79, -40.269833, -69.13983, -40.321026, -61.578667, -35, -66, -33, -65, -32.63581, -59.57719, -29.614784, -66.19148, -32, -68, -32, -69, -31, -71, -29, -71, -28.274788, -69.125305, -26.891815, -72.15321, -30, -74, -30, -79, -28, -79, -25.70057, -74.76135, -22.735996, -81.25205, -25, -83, -26, -87, -23, -87, -21, -84, -18.95491, -88.90822, -21, -89, -24, -92, -21, -95, -19, -92, -18, -96, -16, -96, -15, -95, -15, -93, -17.779087, -90.51444, -14, -91, -14, -88, -19.014156, -86.70628, -19.511654, -85.17232, -15, -85, -15, -82, -21.199596, -79.96778, -22.058891, -77.318275, -17, -78, -17, -74, -22.959267, -74.5421, -24.867908, -68.65709, -21, -68, -20, -66, -21, -64, -26.077862, -64.92639, -28.328838, -57.98584, -24, -58, -23.524406, -51.94632, -19.937424, -53.95502, -20, -57, -18, -57, -17, -62, -13, -62, -13.4972, -57.56155, -10.29398, -59.355362, -10, -62, -9, -63, -6.5396423, -61.457783, -4, -65, -2, -64, -2, -62, -5, -58, -2, -58, -3, -55, -7, -55, -7, -51, -11, -51, -13, -54, -16.08958, -51.818996, -14, -51, -14, -48, -17, -48, -18.462263, -49.767715, -27.523834, -41.933613, -19, -44, -15, -45, -10, -43, -7, -40, -10, -38, -12, -40, -15, -41, -18, -40, -22.659468, -41.560356, -25, -40, -22.693493, -38.53254, -23, -37, -24, -37, -26, -38, -27, -39, -33, -35, -30, -33, -29, -31, -29, -28, -30, -26, -31, -23, -28, -22, -24, -19, -21, -15, 40, -15, 45, -14, 51, -11, 53, -8, 53, 94, -80, 94)
+
+[node name="Luz_Eletrica" parent="." index="18" unique_id=535093 instance=ExtResource("12_tq7wm")]
+position = Vector2(442, -60)
+
+[node name="Luz_Eletrica2" parent="." index="19" unique_id=1168112164 instance=ExtResource("12_tq7wm")]
+visible = false
+position = Vector2(-1, -582)
+
+[node name="Luz" parent="." index="20" unique_id=637158616 instance=ExtResource("13_tq7wm")]
+position = Vector2(417, 19)
+
+[node name="AmsterdamPhotoMemory" parent="." unique_id=1576935617 instance=ExtResource("12_xliky")]
+position = Vector2(-280, 30)
+script = ExtResource("13_xlplm")
+memory_id = &"amsterdam_photo"
+interaction_text = "Observar fotografia"
+required_flag = &"anna_found"
+glow_offset = Vector2(-125, 0)
+glow_scale = 0.8
+prompt_offset = Vector2(-275, 25)
+preview_image = ExtResource("amsterdam_photo_image")
+preview_title = "FOTOGRAFIA DE AMSTERDÃ"
+
+[node name="CollisionShape2D" parent="AmsterdamPhotoMemory" index="0" unique_id=1136025393]
+position = Vector2(-38.5, 12)
+shape = SubResource("RectangleShape2D_k3gjg")
+
+[editable path="Collisions/right_desk/OcclusionCollider2D"]
+
+[editable path="Collisions/left_desk/OcclusionCollider2D"]
+
+[editable path="AmsterdamPhotoMemory"]

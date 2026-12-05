@@ -1,0 +1,199 @@
+[gd_scene format=4 uid="uid://dqr2j3kcfsgt3"]
+
+[ext_resource type="PackedScene" uid="uid://7wwpe5noydka" path="res://scenes/levels/_shared/room_level_base.tscn" id="1_base"]
+[ext_resource type="Texture2D" uid="uid://i5ib27tsxjtk" path="res://assets/textures/environments/basement/hidden_archive/hidden_archive.png" id="2_background"]
+[ext_resource type="Shader" uid="uid://bt6n5p7o82jfr" path="res://resources/shaders/room_shadow_lighting.gdshader" id="3_5qkue"]
+[ext_resource type="Texture2D" uid="uid://b6s5nv2p1hbto" path="res://assets/sprites/characters/oliver/casual/sanity_100/Oliver_Spritesheet.png" id="4_jkl31"]
+[ext_resource type="PackedScene" path="res://scenes/props/room_transition_portal.tscn" id="4_portal"]
+[ext_resource type="PackedScene" path="res://scenes/props/room_arrival_marker.tscn" id="5_arrival"]
+[ext_resource type="Script" uid="uid://cyylohksduthf" path="res://scripts/lighting/room_occluders.gd" id="6_collisions"]
+[ext_resource type="Script" uid="uid://dc7c1qup3d7y4" path="res://scripts/lighting/occlusion_collider.gd" id="7_occlusion"]
+[ext_resource type="Script" uid="uid://bd80i1gfgaei" path="res://scripts/lighting/editor_geometry_guides.gd" id="8_guides"]
+[ext_resource type="PackedScene" uid="uid://octsppq0peqg" path="res://scenes/props/Luz_Vela.tscn" id="10_o2hdj"]
+[ext_resource type="PackedScene" path="res://scenes/props/Luz_Eletrica.tscn" id="11_t00lv"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_5qkue"]
+shader = ExtResource("3_5qkue")
+shader_parameter/source_count = 3
+shader_parameter/source_positions = PackedVector4Array(-640, -143, -640, -143, 153, -153, 153, -153, -25, -321, -25, -321, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/source_shadow_offsets = PackedVector2Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/source_properties = PackedVector4Array(435.2, 435.2, 6, 1, 435.2, 435.2, 6, 1, 435.2, 435.2, 6, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/source_energies = PackedFloat32Array(1.9, 1.9, 1.9, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/receive_furniture_shadows = true
+shader_parameter/caster_count = 1
+shader_parameter/caster_atlas_a = ExtResource("4_jkl31")
+shader_parameter/caster_poses = PackedVector4Array(0, 0, 373.248, 246, 0, 0, 0, 0)
+shader_parameter/caster_regions = PackedVector4Array(512, 1440, 128, 146, 0, 0, 0, 0)
+
+[node name="HiddenArchive" unique_id=917600562 instance=ExtResource("1_base")]
+floor_name = "second_floor"
+room_name = "hidden_archive"
+background_texture = ExtResource("2_background")
+spawn_position = Vector2(0, 5000)
+
+[node name="Background" parent="." index="0" unique_id=1979414162]
+material = SubResource("ShaderMaterial_5qkue")
+texture = ExtResource("2_background")
+
+[node name="Oliver" parent="." index="2" unique_id=1657657662]
+scale = Vector2(1.8, 1.8)
+
+[node name="Anna" parent="." index="3" unique_id=641112456]
+scale = Vector2(1.8, 1.8)
+
+[node name="ToUpperHall" parent="." index="5" unique_id=1241409674 instance=ExtResource("4_portal")]
+position = Vector2(-801, 340)
+destination_scene_path = "res://scenes/levels/second_floor/upper_hall/level.tscn"
+destination_marker_id = &"from_hidden_archive"
+source_room_id = &"hidden_archive"
+requires_interaction = true
+collider_size = Vector2(10, 200)
+
+[node name="FromUpperHall" parent="." index="6" unique_id=56951519 instance=ExtResource("5_arrival")]
+position = Vector2(-745, 337)
+marker_id = &"from_upper_hall"
+arrival_from_room_id = &"upper_hall"
+
+[node name="Collisions" type="StaticBody2D" parent="." index="7" unique_id=473077615 node_paths=PackedStringArray("background", "direct_light_blockers")]
+script = ExtResource("6_collisions")
+background = NodePath("../Background")
+direct_light_blockers = [NodePath("Wall_Up"), NodePath("Wall_Left"), NodePath("Wall_Right"), NodePath("Wall_Bottom")]
+receive_furniture_shadows = true
+
+[node name="Wall_Up" type="CollisionPolygon2D" parent="Collisions" index="0" unique_id=1132817437]
+polygon = PackedVector2Array(-836, -470.5, 836, -470.5, 836, -14.5, 784, -14.5, 770, 9.5, 654, 17.5, 460, 13.5, 462, 25.5, 68, 33.5, -376, 25.5, -684, 27.5, -808, 21.5, -836, 17.5)
+
+[node name="Wall_Left" type="CollisionPolygon2D" parent="Collisions" index="1" unique_id=603451072]
+polygon = PackedVector2Array(-836, 5.5, -810, 7.5, -806, 454.5, -836, 454.5)
+
+[node name="Wall_Right" type="CollisionPolygon2D" parent="Collisions" index="2" unique_id=534673181]
+polygon = PackedVector2Array(814, -16.5, 836, -16.5, 836, 454.5, 812, 454.5, 814, 281.5, 806, 237.5, 802, 147.5)
+
+[node name="Wall_Bottom" type="CollisionPolygon2D" parent="Collisions" index="3" unique_id=81321414]
+polygon = PackedVector2Array(-836, 452.5, 836, 452.5, 836, 470.5, -836, 470.5)
+
+[node name="LeftShelves" type="CollisionPolygon2D" parent="Collisions" index="4" unique_id=2059693547]
+position = Vector2(-522, 29.5)
+polygon = PackedVector2Array(-176, -38, 164, -38, 176, 34, 142, 38, 144, 16, -174, 16)
+
+[node name="OcclusionCollider2D" type="Area2D" parent="Collisions/LeftShelves" index="0" unique_id=1993933810]
+collision_layer = 0
+collision_mask = 0
+monitoring = false
+monitorable = false
+script = ExtResource("7_occlusion")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Collisions/LeftShelves/OcclusionCollider2D" index="0" unique_id=329132963]
+polygon = PackedVector2Array(-180, -442, -170, -435.1, -168, -435.1, -166.1, -440.1, -160.1, -440.1, -156.1, -435.2, -150.2, -442.2, -142.2, -441.2, -128.3, -443.3, -122.3, -435.4, -118.3, -434.4, -116.4, -448.4, -114.5, -449.4, -78.7, -449.6, -76.7, -444.7, -68.7, -442.7, -60.8, -442.8, -56.8, -449.8, -27, -449, -15.1, -443.1, 60.5, -443.5, 64.4, -449.6, 104.2, -449.8, 106.2, -445.8, 110.2, -443.8, 134, -444, 152.9, -426.3, 159.9, -427.9, 160.6, -404.1, 163.4, -394.5, 179.3, -397, 184.9, -377.8, 183.5, -375.4, 185.2, -369.6, 180, -364, 180, -354, 178, -350, 180, -348, 180, -340, 187, -338, 186, -316, 183, -302, 183, -290, 187, -284, 186, -254, 172, -252, 178, -188, 184, -186, 180, -184, 180, -144, 175, -142, 172, -132, 174, -10, 177, -8, 177, -2, 175, 0, 174.2, 8.4, 175.9, 19.1, 174.5, 27.4, 172.5, 30.9, 167, 32.3, 167, 35.7, 146, 34, 146, 30, 154, 28, 154, 16, 146, 14, 66.5, 13.5, 64.6, 5.5, -172, 4, -174, 12, -182.2, 11.7, -183.3, 6.1, -175.9, 2.6, -177, -3, -175.4, -5.3, -180.7, -6.2, -181.8, -11.8, -187.1, -12.7, -188, -17.2, -186, -26, -186, -56, -188, -58, -188, -86, -187, -90, -180, -92, -181, -104, -179, -106, -181, -118, -178, -130, -178, -134, -184, -142, -178, -144, -178, -194, -180, -196, -178, -220, -188, -224, -180, -228, -180, -256, -182, -258, -183, -268, -186, -328, -182, -338, -177, -340, -182, -346, -180, -356, -176, -358, -176, -364, -172, -366, -174, -372, -177, -374, -177, -378, -181, -380, -180, -386, -175, -390, -173, -396, -174, -406, -172, -408, -179, -410, -180, -414, -188, -420, -186, -424, -179, -426)
+
+[node name="CenterShelves" type="CollisionPolygon2D" parent="Collisions" index="5" unique_id=1276979444]
+position = Vector2(-140, 27.5)
+polygon = PackedVector2Array(-208, -40, 206, -40, 208, 36, -208, 38)
+
+[node name="OcclusionCollider2D" type="Area2D" parent="Collisions/CenterShelves" index="0" unique_id=1487679168]
+collision_layer = 0
+collision_mask = 0
+monitoring = false
+monitorable = false
+script = ExtResource("7_occlusion")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Collisions/CenterShelves/OcclusionCollider2D" index="0" unique_id=376492172]
+polygon = PackedVector2Array(-221.5, -463.5, -216, -460, -196, -460, -194, -462, -90, -462, -88, -460, -64, -460, -62, -458, 38, -458, 40, -452, 176, -452, 178, -460, 186, -460, 190, -464, 201.3, -465, 205.2, -460.9, 208.4, -455.9, 209.1, -421, 212.8, -388.2, 213.4, -67.6, 214.1, -5.9, 217.1, -3.9, 214.1, -1.9, 214, 4, 216, 6, 214.4, 24.1, 199.6, 17.9, 195.9, 24.5, 198.9, 24.8, 200, 37, 194.1, 36, 192, 30, 154.2, 30.2, 152.2, 26.2, 72.6, 26.6, 34.8, 27.8, 30.8, 30.8, -40.8, 31.2, -66.7, 30.3, -70.7, 25.3, -158.3, 25.7, -160.2, 31.8, -208, 32, -206.5, 18.3, -210.1, 8.6, -215, 8, -215, 4, -211, 2, -210, -4, -210, -12, -212, -14, -212, -30, -210, -32, -212, -124, -219, -126, -210, -132, -212, -134, -216, -214, -216, -244, -214, -246, -216, -248, -218, -274, -218, -346, -220, -350, -218, -356, -220, -386, -220, -458)
+
+[node name="RightShelves" type="CollisionPolygon2D" parent="Collisions" index="6" unique_id=999493793]
+position = Vector2(272, 27.5)
+polygon = PackedVector2Array(-206, -36, 190, -42, 206, -4, 206, 40, 186, 42, 186, 16, -206, 18)
+
+[node name="OcclusionCollider2D" type="Area2D" parent="Collisions/RightShelves" index="0" unique_id=640902618]
+collision_layer = 0
+collision_mask = 0
+monitoring = false
+monitorable = false
+script = ExtResource("7_occlusion")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Collisions/RightShelves/OcclusionCollider2D" index="0" unique_id=1408802309]
+polygon = PackedVector2Array(-206, -452, 132, -452, 134, -450, 148, -450, 154, -455, 156, -451, 188.6, -452.8, 191.9, -445, 193.4, -430.5, 197.8, -419.4, 201.3, -418.7, 208, -402, 209.1, -378.1, 207.3, -348.3, 211.5, -300.5, 211.6, -276.6, 209.6, -268.6, 211.7, -264.7, 209.7, -256.7, 211.7, -248.8, 209.8, -242.8, 205.8, -240.8, 205.8, -238.8, 211.8, -236.8, 209.9, -222.9, 209.9, -214.9, 211.9, -212.9, 210, -197, 212, -195, 212.2, -153.2, 210.3, -125.3, 210, 12, 209.4, 24, 206.6, 33.3, 203.1, 34.3, 202, 38, 189.4, 36.5, 190.5, 32.2, 188, 11.8, 184, 14, -199.3, 13.3, -197, 12, -202.9, -444.1)
+
+[node name="ScrollCrate" type="CollisionPolygon2D" parent="Collisions" index="7" unique_id=681683069]
+position = Vector2(-760, 61.5)
+polygon = PackedVector2Array(-52, -28, 48, -34, 48, 30, 34, 46, -44, 42, -52, 26)
+
+[node name="OcclusionCollider2D" type="Area2D" parent="Collisions/ScrollCrate" index="0" unique_id=1233158365]
+collision_layer = 0
+collision_mask = 0
+monitoring = false
+monitorable = false
+script = ExtResource("7_occlusion")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Collisions/ScrollCrate/OcclusionCollider2D" index="0" unique_id=345638889]
+polygon = PackedVector2Array(-62.7, -120.7, -51.1, -130.6, -46.9, -124.9, -45.3, -125.5, -58.1, -138, -64.3, -140.4, -64, -146, -58.2, -141.7, -53.3, -144.3, -52.4, -152.7, -50.6, -152.3, -47.8, -156.8, -42.9, -152.8, -32.8, -151.6, -28.7, -141.7, -21.6, -143.1, -13.3, -120.5, -14.3, -117.1, -4, -104, -4, -116, 6.7, -120.3, 9.9, -125.8, 19.8, -121.6, 23.6, -116.2, 22.4, -93.9, 26.6, -90.6, 21.6, -77.5, 17.2, -76.8, 16.6, -60.6, 21.9, -62.3, 24.7, -60, 28.3, -61.2, 28.5, -66.5, 31.8, -68.7, 36, -68, 38.9, -93.7, 46.3, -94.5, 47.1, -90.2, 52.4, -88.9, 53.7, -86.5, 50.9, -83.1, 51.6, -61.3, 47.1, -61.2, 43.1, -52.6, 42.8, -39, 47.2, -37.3, 45.5, -32.3, 48.2, -27.6, 54.8, -26.2, 53, -7.1, 46.4, 22.8, 46.4, 36.4, 44.2, 39.4, 34.5, 39.8, 32, 35, -32.4, 36.2, -39.3, 34.2, -44.3, 39.4, -50.7, 39.3, -52.8, 34.5, -56, -26, -54.4, -29.8, -45.6, -28.2, -44.1, -42.3, -46.8, -47.7, -45.5, -50.1, -47.2, -55.8, -55.5, -55.3, -54.2, -68.8, -58.9, -69.5, -70, -82, -67.6, -93.4, -59.4, -93.7, -59, -95.6, -66.4, -109, -66, -110.9, -61.6, -112)
+
+[node name="SupplyCrate" type="CollisionPolygon2D" parent="Collisions" index="8" unique_id=541773878]
+position = Vector2(572, 43.5)
+polygon = PackedVector2Array(-72, -32, 56, -36, 80, -20, 68, 34, -76, 34, -80, 12)
+
+[node name="OcclusionCollider2D" type="Area2D" parent="Collisions/SupplyCrate" index="0" unique_id=211272165]
+collision_layer = 0
+collision_mask = 0
+monitoring = false
+monitorable = false
+script = ExtResource("7_occlusion")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Collisions/SupplyCrate/OcclusionCollider2D" index="0" unique_id=833163035]
+polygon = PackedVector2Array(-78, -86, -75.9, -91.5, -73.2, -91.6, -69.6, -95.8, -70, -106.9, -61.9, -108.9, -10.9, -108.4, -14.7, -112, -21.9, -112.2, -22.7, -120.1, -16.2, -123.4, -3.4, -123.6, 2, -126, 23, -123.9, 34.7, -127.9, 34, -131.4, 35.7, -133, 45.7, -131.6, 46.8, -128.3, 60, -126, 61, -120.5, 68.2, -119.9, 68, -103.6, 67.1, -100.8, 62.7, -100.4, 60.3, -91.2, 62.4, -83.5, 67.8, -89.8, 72, -76, 73, -36, 71, -30, 70.7, 20.9, 67.2, 28, 24, 31, -62, 31, -74, 29, -72.1, 29.5, -75.3, 32, -79, 5.9)
+
+[node name="FilingCabinet" type="CollisionPolygon2D" parent="Collisions" index="9" unique_id=1657916395]
+position = Vector2(710, 1.5)
+polygon = PackedVector2Array(-56, -40, 56, -40, 58, 30, -56, 30)
+
+[node name="OcclusionCollider2D" type="Area2D" parent="Collisions/FilingCabinet" index="0" unique_id=396108085]
+collision_layer = 0
+collision_mask = 0
+monitoring = false
+monitorable = false
+script = ExtResource("7_occlusion")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Collisions/FilingCabinet/OcclusionCollider2D" index="0" unique_id=1892121289]
+polygon = PackedVector2Array(-56, -182, -52, -180, 6, -178, 58.3, -177.9, 68.7, -180.4, 70.7, -177.4, 70, 18.2, 69.5, 22.7, 61.6, 22.1, 51.9, 37, -5.1, 36.9, -6.9, 30.9, -16.8, 30.7, -22.6, 27.6, -44.2, 27.2, -57.4, 29.4, -58, 8, -64, 6, -64, -6, -57, -8, -58, -116, -53, -120, -53, -178)
+
+[node name="FrontBoxes" type="CollisionPolygon2D" parent="Collisions" index="10" unique_id=365390412]
+position = Vector2(584, 387.5)
+polygon = PackedVector2Array(-88, -36, 42, -36, 74, 16, 80, 52, -80, 52)
+
+[node name="OcclusionCollider2D" type="Area2D" parent="Collisions/FrontBoxes" index="0" unique_id=1716347660]
+collision_layer = 0
+collision_mask = 0
+monitoring = false
+monitorable = false
+script = ExtResource("7_occlusion")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Collisions/FrontBoxes/OcclusionCollider2D" index="0" unique_id=1515293539]
+polygon = PackedVector2Array(-88, -54, 30, -55, 32, -58, 36, -53, 40.4, -52.1, 40.3, -43.9, 44.9, -32.8, 53.1, -32.7, 54.9, -25, 50.7, -7.8, 51, 5.9, 54.2, 8.1, 61.1, 8.2, 67.4, 12.7, 76.3, 6.7, 77.8, 7.9, 74.2, 39.2, 89.3, 40.2, 84.9, 54.7, 80, 52, 72, 52, 70, 59, 66, 59, 62, 54, 56, 55, 54, 48, 48, 48, 46, 44, 44, 52, -82, 52, -87.5, 55.6, -90.1, 48.3, -90.9, 28.7, -79, 26.3, -78.1, 22.3, -81.6, 8.7, -82.2, -7, -86.7, -20.6)
+
+[node name="CoveredTable" type="CollisionPolygon2D" parent="Collisions" index="11" unique_id=2097714205]
+position = Vector2(730, 383.5)
+polygon = PackedVector2Array(-86, -60, 106, -58, 106, 58, -92, 58, -106, 38)
+
+[node name="OcclusionCollider2D" type="Area2D" parent="Collisions/CoveredTable" index="0" unique_id=283613978]
+collision_layer = 0
+collision_mask = 0
+monitoring = false
+monitorable = false
+script = ExtResource("7_occlusion")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Collisions/CoveredTable/OcclusionCollider2D" index="0" unique_id=2023537348]
+polygon = PackedVector2Array(-86, -134, 106, -138, 106, -34, 104, -30, 106, -26, 106, 52, 27, 53, -44.1, 55.8, -50.6, 57.9, -54.3, 55.5, -58.7, 58.6, -57.4, 46.3, -61.2, 48.5, -66.6, 46.2, -72, 47.4, -70.2, 31, -72.2, 27.8, -79.2, 29.9, -83.8, 23, -90, 25.3, -90.2, 28.9, -94.6, 33.9, -99.8, 32.5, -98.4, 26.5, -99.7, 20.3, -97.5, 13.6, -99.8, 10.6, -107.8, 12.6, -115, -3.2, -111.5, -7.2, -112.4, -13.2, -113.3, -14.9, -121.3, -12.9, -123, -18.1, -121.2, -21.4, -124.8, -28.3, -119.7, -37.3, -110.3, -73.4)
+
+[node name="EditorGuides" type="Node2D" parent="Collisions" index="12" unique_id=1681894230]
+script = ExtResource("8_guides")
+wall_junction = PackedVector2Array(836, -14.5, 784, -14.5, 770, 9.5, 654, 17.5, 460, 13.5, 462, 25.5, 68, 33.5, -376, 25.5, -684, 27.5, -808, 21.5, -836, 17.5)
+opening_guides = Array[PackedVector2Array]([PackedVector2Array(-771, 196, -709, 196, -709, 314, -771, 314, -771, 196), PackedVector2Array(22, 366, 168, 366, 168, 418, 22, 418, 22, 366)])
+
+[node name="Luz" parent="." index="8" unique_id=1709840393 instance=ExtResource("10_o2hdj")]
+position = Vector2(-640, -143)
+
+[node name="Luz2" parent="." index="9" unique_id=1990755860 instance=ExtResource("10_o2hdj")]
+position = Vector2(153, -153)
+
+[node name="Luz_Eletrica" parent="." index="10" unique_id=1270741608 instance=ExtResource("11_t00lv")]
+position = Vector2(-25, -321)

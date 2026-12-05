@@ -1,0 +1,181 @@
+[gd_scene format=4 uid="uid://r16o34pfkx6x"]
+
+[ext_resource type="PackedScene" uid="uid://7wwpe5noydka" path="res://scenes/levels/_shared/room_level_base.tscn" id="1_base"]
+
+[ext_resource type="Texture2D" uid="uid://bj110h3w1wya5" path="res://assets/textures/environments/second_floor/ensuite_bathroom/ensuite_bathroom.png" id="2_background"]
+
+[ext_resource type="Shader" uid="uid://bt6n5p7o82jfr" path="res://resources/shaders/room_shadow_lighting.gdshader" id="3_m3d16"]
+
+[ext_resource type="Texture2D" uid="uid://b6s5nv2p1hbto" path="res://assets/sprites/characters/oliver/casual/sanity_100/Oliver_Spritesheet.png" id="4_60x37"]
+
+[ext_resource type="PackedScene" path="res://scenes/props/room_transition_portal.tscn" id="4_portal"]
+
+[ext_resource type="PackedScene" path="res://scenes/props/room_arrival_marker.tscn" id="5_arrival"]
+
+[ext_resource type="PackedScene" uid="uid://d2rarxsfd0x66" path="res://scenes/components/collisions/Collisions.tscn" id="6_collisions"]
+
+[ext_resource type="PackedScene" path="res://scenes/components/collisions/Occlusion_Collider.tscn" id="7_occlusion"]
+
+[ext_resource type="Texture2D" uid="uid://djmnuy4yjehu7" path="res://assets/textures/environments/second_floor/ensuite_bathroom/shower_glass_cutout.png" id="9_shower_glass"]
+
+[ext_resource type="PackedScene" path="res://scenes/props/Luz_Eletrica.tscn" id="10_60x37"]
+
+[ext_resource type="PackedScene" uid="uid://octsppq0peqg" path="res://scenes/props/Luz_Vela.tscn" id="11_bcwl0"]
+
+[ext_resource type="Script" path="res://scenes/levels/second_floor/ensuite_bathroom/reunion_sequence.gd" id="story_8_r1led"]
+
+[ext_resource type="PackedScene" path="res://scenes/player/anna_hospital.tscn" id="12_anna_hospital"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_60x37"]
+shader = ExtResource("3_m3d16")
+shader_parameter/source_count = 3
+shader_parameter/source_positions = PackedVector4Array(-7, -322, -7, -322, 629, -36, 629, -36, 350, 75, 350, 75, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/source_shadow_offsets = PackedVector2Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/source_properties = PackedVector4Array(435.2, 435.2, 6, 1, 435.2, 435.2, 6, 1, 435.2, 435.2, 6, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/source_energies = PackedFloat32Array(1.9, 1.9, 1.9, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/receive_furniture_shadows = false
+shader_parameter/caster_count = 1
+shader_parameter/caster_atlas_a = ExtResource("4_60x37")
+shader_parameter/caster_poses = PackedVector4Array(0, 0, 331.776, 246, 0, 0, 0, 0)
+shader_parameter/caster_regions = PackedVector4Array(768, 1440, 128, 146, 0, 0, 0, 0)
+
+[node name="EnsuiteBathroom" unique_id=1005930798 instance=ExtResource("1_base")]
+floor_name = "second_floor"
+room_name = "ensuite_bathroom"
+background_texture = ExtResource("2_background")
+spawn_position = Vector2(0, 5000)
+
+[node name="Background" parent="." index="0" unique_id=1979414162]
+material = SubResource("ShaderMaterial_60x37")
+texture = ExtResource("2_background")
+
+[node name="Oliver" parent="." index="2" unique_id=1657657662]
+scale = Vector2(1.6, 1.6)
+
+[node name="Anna" parent="." index="3" unique_id=641112456]
+visible = false
+
+[node name="AnnaHospital" parent="." instance=ExtResource("12_anna_hospital")]
+position = Vector2(-315, 5000)
+scale = Vector2(1.6, 1.6)
+
+[node name="ToCloset" parent="." index="5" unique_id=2062334117 instance=ExtResource("4_portal")]
+position = Vector2(-1, 427)
+destination_scene_path = "res://scenes/levels/second_floor/closet/level.tscn"
+destination_marker_id = &"from_ensuite_bathroom"
+source_room_id = &"ensuite_bathroom"
+requires_interaction = true
+collider_size = Vector2(200, 10)
+
+[node name="FromCloset" parent="." index="6" unique_id=1844918907 instance=ExtResource("5_arrival")]
+position = Vector2(-4, 380)
+marker_id = &"from_closet"
+arrival_from_room_id = &"closet"
+
+[node name="Collisions" parent="." index="7" unique_id=1034126392 node_paths=PackedStringArray("background", "direct_light_blockers") instance=ExtResource("6_collisions")]
+visible = false
+background = NodePath("../Background")
+direct_light_blockers = [NodePath("Wall_Up"), NodePath("Wall_Left"), NodePath("Wall_Right"), NodePath("Wall_Bottom_Left"), NodePath("Wall_Bottom_Right")]
+
+[node name="Wall_Up" type="CollisionPolygon2D" parent="Collisions" index="0" unique_id=565393560]
+polygon = PackedVector2Array(-835, -471, 835, -471, 835, -107, 727, -103, 667, -117, 425, -121, 277, -115, -343, -105, -401, -127, -737, -119, -835, -131)
+
+[node name="Wall_Left" type="CollisionPolygon2D" parent="Collisions" index="1" unique_id=185516513]
+polygon = PackedVector2Array(-835, -139, -795, -133, -783, 109, -791, 421, -835, 429)
+
+[node name="Wall_Right" type="CollisionPolygon2D" parent="Collisions" index="2" unique_id=1037769025]
+polygon = PackedVector2Array(797, -113, 835, -115, 835, 429, 787, 429, 785, 299, 801, 53)
+
+[node name="Wall_Bottom_Left" type="CollisionPolygon2D" parent="Collisions" index="3" unique_id=231859150]
+polygon = PackedVector2Array(-835, 443, -110, 443, -110, 471, -835, 471)
+
+[node name="Wall_Bottom_Right" type="CollisionPolygon2D" parent="Collisions" index="4" unique_id=2020751792]
+polygon = PackedVector2Array(110, 443, 835, 443, 835, 471, 110, 471)
+
+[node name="Shower" type="CollisionPolygon2D" parent="Collisions" index="5" unique_id=84138611]
+position = Vector2(-563, 5)
+polygon = PackedVector2Array(-170, 108, -170, -26, 170, -26, 170, 108, 158, 108, 158, -14, -158, -14, -158, 108)
+
+[node name="OcclusionCollider2D" parent="Collisions/Shower" index="0" unique_id=520999617 instance=ExtResource("7_occlusion")]
+cutout_texture = ExtResource("9_shower_glass")
+cutout_texture_origin = Vector2(98, 35)
+depth_offset = -2.0
+
+[node name="ShowerThreshold" type="CollisionPolygon2D" parent="Collisions" index="6" unique_id=1088012280]
+position = Vector2(-563, 5)
+polygon = PackedVector2Array(-158, 96, 54, 96, 54, 108, -158, 108)
+
+[node name="ShowerDivider" type="CollisionPolygon2D" parent="Collisions" index="7" unique_id=1587550039]
+position = Vector2(-563, 5)
+polygon = PackedVector2Array(54, -14, 66, -14, 66, 96, 54, 96)
+
+[node name="Vanity" type="CollisionPolygon2D" parent="Collisions" index="8" unique_id=1884901588]
+position = Vector2(-35, 17)
+polygon = PackedVector2Array(-310, -60, 302, -60, 314, 34, 300, 58, -304, 58, -314, 42)
+
+[node name="OcclusionCollider2D" parent="Collisions/Vanity" index="0" unique_id=564371986 instance=ExtResource("7_occlusion")]
+depth_offset = 12.0
+
+[node name="Tub" type="CollisionPolygon2D" parent="Collisions" index="9" unique_id=2070569021]
+position = Vector2(553, 101)
+polygon = PackedVector2Array(-172, -54, -150, -76, -106, -90, 98, -90, 144, -76, 172, -56, 176, -28, 166, 4, 150, 34, 130, 54, 96, 70, 58, 76, -96, 74, -128, 64, -150, 46, -162, 20, -174, -16)
+
+[node name="OcclusionCollider2D" parent="Collisions/Tub" index="0" unique_id=1024282358 instance=ExtResource("7_occlusion")]
+depth_offset = -6.0
+
+[node name="SideTable" type="CollisionPolygon2D" parent="Collisions" index="10" unique_id=119655813]
+position = Vector2(345, 147)
+polygon = PackedVector2Array(-26, -36, 22, -40, 42, -26, 42, 0, 22, 50, -30, 48, -42, 18)
+
+[node name="OcclusionCollider2D" parent="Collisions/SideTable" index="0" unique_id=449515744 instance=ExtResource("7_occlusion")]
+depth_offset = 50.0
+
+[node name="Toilet" type="CollisionPolygon2D" parent="Collisions" index="11" unique_id=1895029131]
+position = Vector2(-625, 337)
+polygon = PackedVector2Array(-56, -34, -34, -48, 30, -50, 60, -40, 56, -14, 40, 2, 38, 26, 28, 40, 12, 50, -36, 50, -52, 40, -56, 20)
+
+[node name="OcclusionCollider2D" parent="Collisions/Toilet" index="0" unique_id=332943622 instance=ExtResource("7_occlusion")]
+
+[node name="LeftPlant" type="CollisionPolygon2D" parent="Collisions" index="12" unique_id=1151350852]
+position = Vector2(-733, 371)
+polygon = PackedVector2Array(-44, -40, -10, -58, 22, -46, 46, -16, 36, 28, 20, 56, -26, 52, -46, 34)
+
+[node name="OcclusionCollider2D" parent="Collisions/LeftPlant" index="0" unique_id=2096008330 instance=ExtResource("7_occlusion")]
+
+[node name="SidePlant" type="CollisionPolygon2D" parent="Collisions" index="13" unique_id=1875176448]
+position = Vector2(367, 3)
+polygon = PackedVector2Array(-42, -36, -6, -50, 28, -32, 44, -2, 36, 26, 12, 48, -26, 36, -44, 16)
+
+[node name="OcclusionCollider2D" parent="Collisions/SidePlant" index="0" unique_id=1041603710 instance=ExtResource("7_occlusion")]
+
+[node name="WindowPlant" type="CollisionPolygon2D" parent="Collisions" index="14" unique_id=994981308]
+position = Vector2(719, -63)
+polygon = PackedVector2Array(-50, -38, -2, -60, 36, -38, 52, -2, 36, 42, 12, 58, -30, 52, -54, 32)
+
+[node name="OcclusionCollider2D" parent="Collisions/WindowPlant" index="0" unique_id=1528224379 instance=ExtResource("7_occlusion")]
+depth_offset = 5.0
+
+[node name="Hamper" type="CollisionPolygon2D" parent="Collisions" index="15" unique_id=605440403]
+position = Vector2(551, 325)
+polygon = PackedVector2Array(-60, -46, -22, -76, 42, -74, 76, -40, 76, 32, 56, 64, 4, 74, -44, 58, -74, 28, -76, -12)
+
+[node name="OcclusionCollider2D" parent="Collisions/Hamper" index="0" unique_id=1937221136 instance=ExtResource("7_occlusion")]
+
+[node name="TowelBasket" type="CollisionPolygon2D" parent="Collisions" index="16" unique_id=615146235]
+position = Vector2(701, 265)
+polygon = PackedVector2Array(-48, -38, -14, -54, 32, -46, 52, -12, 46, 32, 24, 54, -24, 50, -52, 28)
+
+[node name="OcclusionCollider2D" parent="Collisions/TowelBasket" index="0" unique_id=909618662 instance=ExtResource("7_occlusion")]
+depth_offset = 8.0
+
+[node name="Luz_Eletrica" parent="." index="8" unique_id=749645380 instance=ExtResource("10_60x37")]
+position = Vector2(-7, -322)
+
+[node name="Luz" parent="." index="9" unique_id=615480366 instance=ExtResource("11_bcwl0")]
+position = Vector2(629, -36)
+
+[node name="Luz2" parent="." index="10" unique_id=304728541 instance=ExtResource("11_bcwl0")]
+position = Vector2(350, 75)
+
+[node name="ReunionSequence" type="Node2D" parent="." unique_id=181697648]
+script = ExtResource("story_8_r1led")

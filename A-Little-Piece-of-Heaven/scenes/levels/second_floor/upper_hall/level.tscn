@@ -1,0 +1,173 @@
+[gd_scene format=4 uid="uid://dtl365x6xvab5"]
+
+[ext_resource type="PackedScene" uid="uid://7wwpe5noydka" path="res://scenes/levels/_shared/room_level_base.tscn" id="1_base"]
+[ext_resource type="Texture2D" uid="uid://dg42flb4g4ulq" path="res://assets/textures/environments/second_floor/upper_hall/upper_hall.png" id="2_background"]
+[ext_resource type="Shader" uid="uid://bt6n5p7o82jfr" path="res://resources/shaders/room_shadow_lighting.gdshader" id="3_ligap"]
+[ext_resource type="Texture2D" uid="uid://b6s5nv2p1hbto" path="res://assets/sprites/characters/oliver/casual/sanity_100/Oliver_Spritesheet.png" id="4_8pi24"]
+[ext_resource type="PackedScene" path="res://scenes/props/room_transition_portal.tscn" id="4_portal"]
+[ext_resource type="PackedScene" path="res://scenes/props/room_arrival_marker.tscn" id="5_arrival"]
+[ext_resource type="PackedScene" uid="uid://d2rarxsfd0x66" path="res://scenes/components/collisions/Collisions.tscn" id="6_collisions"]
+[ext_resource type="PackedScene" path="res://scenes/components/collisions/Occlusion_Collider.tscn" id="7_occlusion"]
+[ext_resource type="PackedScene" path="res://scenes/props/Luz_Eletrica.tscn" id="13_8pi24"]
+[ext_resource type="PackedScene" uid="uid://octsppq0peqg" path="res://scenes/props/Luz_Vela.tscn" id="14_jeoly"]
+[ext_resource type="Script" uid="uid://q16i5q68lx51" path="res://scenes/levels/second_floor/upper_hall/upper_hall_sequence.gd" id="story_8_mtnh1"]
+[ext_resource type="AudioStream" uid="uid://bc8253e4rggc7" path="res://assets/audio/sfx/second_floor/glass_break.wav" id="story_8_nbl0j"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_7ygs0"]
+shader = ExtResource("3_ligap")
+shader_parameter/source_count = 3
+shader_parameter/source_positions = PackedVector4Array(267, -731, 267, -731, -181, -508, -181, -508, -347, -638, -347, -638, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/source_shadow_offsets = PackedVector2Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/source_properties = PackedVector4Array(435.2, 435.2, 6, 1, 435.2, 435.2, 6, 1, 435.2, 435.2, 6, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/source_energies = PackedFloat32Array(1.9, 1.9, 1.9, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/receive_furniture_shadows = false
+shader_parameter/caster_count = 1
+shader_parameter/caster_atlas_a = ExtResource("4_8pi24")
+shader_parameter/caster_poses = PackedVector4Array(0, 0, 331.776, 246, 0, 0, 0, 0)
+shader_parameter/caster_regions = PackedVector4Array(0, 0, 128, 146, 0, 0, 0, 0)
+
+[node name="UpperHall" unique_id=1399610971 instance=ExtResource("1_base")]
+floor_name = "second_floor"
+room_name = "upper_hall"
+background_texture = ExtResource("2_background")
+spawn_position = Vector2(0, 5000)
+camera_zoom = 0.64
+
+[node name="Background" parent="." index="0" unique_id=1979414162]
+material = SubResource("ShaderMaterial_7ygs0")
+scale = Vector2(1.25433, 1.2547)
+texture = ExtResource("2_background")
+
+[node name="Oliver" parent="." index="2" unique_id=1657657662]
+scale = Vector2(1.6, 1.6)
+sprite_scale = 1.6
+
+[node name="Anna" parent="." index="3" unique_id=641112456]
+scale = Vector2(1.6, 1.6)
+sprite_scale = 1.6
+
+[node name="ToMainStaircase" parent="." index="5" unique_id=881013769 instance=ExtResource("4_portal")]
+position = Vector2(231, -364)
+destination_scene_path = "res://scenes/levels/first_floor/main_staircase/level.tscn"
+destination_marker_id = &"from_upper_hall"
+source_room_id = &"upper_hall"
+requires_interaction = true
+collider_size = Vector2(200, 10)
+
+[node name="FromMainStaircase" parent="." index="6" unique_id=197888747 instance=ExtResource("5_arrival")]
+position = Vector2(229, -288)
+marker_id = &"from_main_staircase"
+arrival_from_room_id = &"main_staircase"
+
+[node name="ToMasterBedroom" parent="." index="7" unique_id=812186104 instance=ExtResource("4_portal")]
+position = Vector2(-438, -171)
+destination_scene_path = "uid://bfv2mo162spfd"
+destination_marker_id = &"from_upper_hall"
+source_room_id = &"upper_hall"
+requires_interaction = true
+collider_size = Vector2(30, 230)
+
+[node name="FromMasterBedroom" parent="." index="8" unique_id=1138385561 instance=ExtResource("5_arrival")]
+position = Vector2(-334, -169)
+marker_id = &"from_master_bedroom"
+arrival_from_room_id = &"master_bedroom"
+
+[node name="ToGuestBedroom" parent="." index="9" unique_id=415341921 instance=ExtResource("4_portal")]
+position = Vector2(435, 279)
+destination_scene_path = "res://scenes/levels/second_floor/guest_bedroom/level.tscn"
+destination_marker_id = &"from_upper_hall"
+source_room_id = &"upper_hall"
+requires_interaction = true
+collider_size = Vector2(30, 230)
+
+[node name="FromGuestBedroom" parent="." index="10" unique_id=1163915349 instance=ExtResource("5_arrival")]
+position = Vector2(312, 277)
+marker_id = &"from_guest_bedroom"
+arrival_from_room_id = &"guest_bedroom"
+
+[node name="ToHiddenArchive" parent="." index="11" unique_id=1860307185 instance=ExtResource("4_portal")]
+position = Vector2(438, -160)
+destination_scene_path = "res://scenes/levels/basement/hidden_archive/level.tscn"
+destination_marker_id = &"from_upper_hall"
+source_room_id = &"upper_hall"
+requires_interaction = true
+collider_size = Vector2(30, 230)
+
+[node name="FromHiddenArchive" parent="." index="12" unique_id=603135950 instance=ExtResource("5_arrival")]
+position = Vector2(338, -159)
+marker_id = &"from_hidden_archive"
+arrival_from_room_id = &"hidden_archive"
+
+[node name="Collisions" parent="." index="13" unique_id=219998398 node_paths=PackedStringArray("background", "direct_light_blockers") instance=ExtResource("6_collisions")]
+background = NodePath("../Background")
+direct_light_blockers = [NodePath("Wall_Up"), NodePath("Wall_Left"), NodePath("Wall_Right"), NodePath("Wall_Bottom")]
+
+[node name="Wall_Up" type="CollisionPolygon2D" parent="Collisions" index="0" unique_id=1504955586]
+polygon = PackedVector2Array(-471, -835, 471, -835, 471, -395, 387, -395, 381, -485, 325, -553, 129, -553, 95, -487, 89, -397, 55, -397, 21, -407, -101, -407, -109, -393, -471, -393)
+
+[node name="Wall_Left" type="CollisionPolygon2D" parent="Collisions" index="1" unique_id=1295382989]
+polygon = PackedVector2Array(-471, -460, -455, -460, -455, 835, -471, 835)
+
+[node name="Wall_Right" type="CollisionPolygon2D" parent="Collisions" index="2" unique_id=881454863]
+polygon = PackedVector2Array(455, -460, 471, -460, 471, 835, 455, 835, 455, 310.25665)
+
+[node name="Wall_Bottom" type="CollisionPolygon2D" parent="Collisions" index="3" unique_id=336309566]
+polygon = PackedVector2Array(-471, 809, 471, 809, 471, 835, -471, 835)
+
+[node name="StairRailLeft" type="CollisionPolygon2D" parent="Collisions" index="4" unique_id=1663994527]
+position = Vector2(93, -379)
+polygon = PackedVector2Array(-20, -116, -8, -122, 28, -170, 38, -170, 24, -120, 16, -98, 8, 20, -20, 22)
+
+[node name="OcclusionCollider2D" parent="Collisions/StairRailLeft" index="0" unique_id=1031645670 instance=ExtResource("7_occlusion")]
+depth_offset = -2.0
+
+[node name="CollisionPolygon2D" parent="Collisions/StairRailLeft/OcclusionCollider2D" index="0"]
+polygon = PackedVector2Array(-20, -112, -17.1, -117.8, -14.4, -117.3, -10.3, -121.4, -2.4, -122, 22.4, -170, 33.3, -172.1, 33, -162.3, 22.2, -131.4, 21.8, -114.9, 17, -110.2, 17.8, -95.1, 14.6, -93.6, 13, -86.2, 12, -68.5, 14.9, -66.4, 14.3, -38.8, 10.2, -37.1, 9.9, -33.2, 13.8, -31, 14.6, -27, 11.3, -21.3, 11.9, -15.4, 9.7, -11.5, 9.3, 12.1, 7.9, 18.4, -0.9, 23.1, -20, 22, -20, -8, -18, -14)
+
+[node name="StairRailRight" type="CollisionPolygon2D" parent="Collisions" index="5" unique_id=462991564]
+position = Vector2(369, -383)
+polygon = PackedVector2Array(-58, -180, -48, -188, 2, -118, 18, -110, 20, 20, -8, 26, -16, -94)
+
+[node name="OcclusionCollider2D" parent="Collisions/StairRailRight" index="0" unique_id=835140148 instance=ExtResource("7_occlusion")]
+
+[node name="CollisionPolygon2D" parent="Collisions/StairRailRight/OcclusionCollider2D" index="0"]
+polygon = PackedVector2Array(-62, -186, -54.9, -183.3, -54.9, -188.7, -50.6, -188.1, -46, -192, -39.9, -193.5, -36.7, -188.4, -36.8, -179.1, -27.7, -166.2, -31.7, -161.3, -25.5, -151.3, -17.2, -144.8, -0.7, -118.2, 15.4, -115.5, 22.1, -104.2, 26.3, -101.7, 26.9, -92, 23.8, -88.1, 23.5, -72.4, 20.5, -70.5, 20.3, -11.7, 23.2, -3.8, 24, 10.1, 23.5, 12.2, 14.9, 9.8, 7.3, 18.5, 8.3, 24.4, -0.5, 25.9, -8.7, 20.5, -3.1, 17.9, -2.9, -17.3, -9, -21.1, -8, -68.5, -13.4, -69.6, -16.7, -90.8, -22.5, -93.4, -20, -96, -21.5, -105.7, -16.8, -109.9, -42.1, -165.2, -49.4, -174.8, -55.6, -173.8)
+
+[node name="TallPlant" type="CollisionPolygon2D" parent="Collisions" index="6" unique_id=1162023069]
+position = Vector2(-51, -427)
+polygon = PackedVector2Array(-38, -13, -29, -24, -18, -29, 0, -31, 20, -27, 34, -17, 38, -1, 35, 17, 25, 31, 10, 42, -10, 42, -27, 34, -38, 20, -42, 3, -40, -9)
+
+[node name="OcclusionCollider2D" parent="Collisions/TallPlant" index="0" unique_id=1474752507 instance=ExtResource("7_occlusion")]
+
+[node name="CollisionPolygon2D" parent="Collisions/TallPlant/OcclusionCollider2D" index="0"]
+polygon = PackedVector2Array(-67.1, -151.5, -48, -168, -18.7, -158.7, -27.5, -179.9, -28, -184, -24.8, -188.9, -25.9, -191.4, -16, -212, 8, -236, 30, -198, 22, -166, 53.9, -165.6, 62.8, -162.3, 65.6, -159.1, 85.7, -152.7, 89.1, -147.8, 102, -140, 82, -134, 60, -138, 35.3, -127.7, 29.9, -117.4, 26.7, -108.4, 27.4, -104.2, 21, -92.2, 21.4, -82.4, 15, -55.8, 20.4, -51.8, 20, -49, 22.8, -48.6, 23.6, -44.2, 26.4, -43.8, 26, -41, 33.6, -27.9, 33.1, -23.6, 37.6, -17.2, 39, -8, 37.4, 3.6, 28.8, 25.6, 18.5, 40.9, -19.6, 41.1, -35.1, 23.6, -40, 9.2, -41.9, -11.8, -40.2, -21.2, -37.8, -22.8, -36, -38, -16, -54, -18, -94, -28.4, -115.1, -37.6, -113.1, -52.1, -105, -61.6, -112.2, -63.4, -116.1, -70.9, -119.6, -69.2, -148.3)
+
+[node name="SmallPlant" type="CollisionPolygon2D" parent="Collisions" index="7" unique_id=1233023533]
+position = Vector2(19, -403)
+polygon = PackedVector2Array(-34, -19, -23, -28, -5, -32, 16, -27, 31, -18, 38, -2, 34, 17, 23, 28, 10, 32, -12, 31, -29, 22, -40, 10, -40, -6)
+
+[node name="OcclusionCollider2D" parent="Collisions/SmallPlant" index="0" unique_id=448940689 instance=ExtResource("7_occlusion")]
+
+[node name="CollisionPolygon2D" parent="Collisions/SmallPlant/OcclusionCollider2D" index="0"]
+polygon = PackedVector2Array(-43, -48, -36.1, -45.6, -34.1, -48.9, -45.1, -57.8, -36.9, -61.8, -30.9, -71.8, -34.1, -76.1, -32.1, -79.4, -16.2, -76.3, -7.1, -79.5, -2.8, -76, -1.8, -82.2, 4.2, -85, 15, -79, 14.7, -70.8, 22.1, -68.8, 26.2, -73.9, 30, -71.8, 31.9, -61.7, 37.2, -53.8, 36.8, -49, 41.2, -49.6, 44, -45.6, 44.2, -40.5, 43.4, -34.9, 39.9, -31.6, 38.9, -19.8, 34.3, -11.9, 34.4, -7.5, 36.3, -12.3, 36.7, -8.4, 34.4, 2.6, 36, 6.2, 33.3, 6.9, 24.9, 24.3, 7.5, 31.6, -8.7, 31.9, -22.8, 28.7, -31, 23, -41.7, 6.9, -45.9, -8.9, -36, -27.7, -38.3, -28.8, -37.6, -31.5, -32.6, -36.7, -33.9, -42.8)
+
+[node name="Luz_Eletrica" parent="." index="14" unique_id=1512448097 instance=ExtResource("13_8pi24")]
+position = Vector2(267, -731)
+
+[node name="Luz" parent="." index="15" unique_id=378219959 instance=ExtResource("14_jeoly")]
+position = Vector2(-181, -508)
+
+[node name="Luz_Eletrica2" parent="." index="16" unique_id=384461456 instance=ExtResource("13_8pi24")]
+position = Vector2(-347, -638)
+
+[node name="UpperHallSequence" type="Node2D" parent="." index="17" unique_id=1137589612]
+script = ExtResource("story_8_mtnh1")
+
+[node name="GlassBreak" type="AudioStreamPlayer2D" parent="UpperHallSequence" index="0" unique_id=1302979400]
+stream = ExtResource("story_8_nbl0j")
+volume_db = -3.0
+
+[editable path="Collisions/StairRailLeft/OcclusionCollider2D"]
+[editable path="Collisions/StairRailRight/OcclusionCollider2D"]
+[editable path="Collisions/TallPlant/OcclusionCollider2D"]
+[editable path="Collisions/SmallPlant/OcclusionCollider2D"]

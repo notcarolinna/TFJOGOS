@@ -1,0 +1,7 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" uid="uid://bxrdwq7itltmi" path="res://scenes/player/anna.tscn" id="1_anna"]
+[ext_resource type="Texture2D" uid="uid://b0m88o7gy21b1" path="res://assets/sprites/characters/anna/hospital/Anna_Hospital_Spritesheet.png" id="2_hospital"]
+
+[node name="AnnaHospital" instance=ExtResource("1_anna")]
+sprite_sheet = ExtResource("2_hospital")

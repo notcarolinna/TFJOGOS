@@ -1,0 +1,12 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/lighting/occlusion_collider.gd" id="1_script"]
+
+[node name="OcclusionCollider2D" type="Area2D"]
+collision_layer = 0
+collision_mask = 1
+monitoring = false
+script = ExtResource("1_script")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="."]
+polygon = PackedVector2Array(-80, -48, 80, -48, 80, 48, -80, 48)

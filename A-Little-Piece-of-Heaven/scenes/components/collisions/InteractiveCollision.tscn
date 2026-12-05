@@ -1,0 +1,238 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://scripts/interactions/interactive_collision.gd" id="1_script"]
+[ext_resource type="Material" path="res://resources/materials/interaction_prompt_unshaded.tres" id="2_prompt"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_trigger"]
+size = Vector2(96, 64)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_prompt"]
+bg_color = Color(0.075, 0.012, 0.03, 0.98)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.92, 0.63, 0.39, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+shadow_color = Color(0.16, 0.025, 0.045, 0.8)
+shadow_size = 4
+shadow_offset = Vector2(0, 3)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dialogue"]
+bg_color = Color(0.075, 0.008, 0.028, 0.98)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.82, 0.39, 0.23, 1)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+shadow_color = Color(0.012, 0.004, 0.008, 0.82)
+shadow_size = 10
+shadow_offset = Vector2(0, 5)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_title"]
+bg_color = Color(0.22, 0.045, 0.055, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.94, 0.62, 0.36, 1)
+corner_radius_top_left = 13
+corner_radius_top_right = 13
+corner_radius_bottom_right = 13
+corner_radius_bottom_left = 13
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_inner_trim"]
+bg_color = Color(0, 0, 0, 0)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.94, 0.64, 0.4, 0.9)
+corner_radius_top_left = 9
+corner_radius_top_right = 9
+corner_radius_bottom_right = 9
+corner_radius_bottom_left = 9
+
+[node name="InteractiveCollision" type="Area2D"]
+collision_layer = 0
+collision_mask = 1
+script = ExtResource("1_script")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_trigger")
+
+[node name="Prompt" type="Panel" parent="."]
+visible = false
+z_index = 40
+material = ExtResource("2_prompt")
+offset_left = -22.0
+offset_top = -56.0
+offset_right = 22.0
+offset_bottom = -12.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_prompt")
+
+[node name="Key" type="Label" parent="Prompt"]
+use_parent_material = true
+layout_mode = 2
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 0.88, 0.68, 1)
+theme_override_font_sizes/font_size = 24
+text = "E"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Viewer" type="CanvasLayer" parent="."]
+visible = false
+layer = 80
+
+[node name="Dim" type="ColorRect" parent="Viewer"]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.015, 0.008, 0.012, 0.82)
+mouse_filter = 2
+
+[node name="Frame" type="Panel" parent="Viewer"]
+anchor_left = 0.035
+anchor_top = 1.0
+anchor_right = 0.965
+anchor_bottom = 1.0
+offset_top = -334.0
+offset_bottom = -32.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_dialogue")
+
+[node name="InnerTrim" type="Panel" parent="Viewer/Frame"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 9.0
+offset_top = 9.0
+offset_right = -9.0
+offset_bottom = -9.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_inner_trim")
+
+[node name="TitlePlate" type="Panel" parent="Viewer/Frame"]
+offset_left = 28.0
+offset_top = -18.0
+offset_right = 258.0
+offset_bottom = 30.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_title")
+
+[node name="Title" type="Label" parent="Viewer/Frame/TitlePlate"]
+layout_mode = 2
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme_override_colors/font_color = Color(1, 0.84, 0.63, 1)
+theme_override_font_sizes/font_size = 19
+text = "REGISTRO"
+horizontal_alignment = 1
+vertical_alignment = 1
+mouse_filter = 2
+
+[node name="HeaderDiamondLeft" type="Label" parent="Viewer/Frame"]
+offset_left = 275.0
+offset_top = 8.0
+offset_right = 302.0
+offset_bottom = 35.0
+theme_override_colors/font_color = Color(1, 0.65, 0.37, 1)
+theme_override_font_sizes/font_size = 20
+text = "✦"
+horizontal_alignment = 1
+vertical_alignment = 1
+mouse_filter = 2
+
+[node name="HeaderDiamondRight" type="Label" parent="Viewer/Frame"]
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -302.0
+offset_top = 8.0
+offset_right = -275.0
+offset_bottom = 35.0
+theme_override_colors/font_color = Color(1, 0.65, 0.37, 1)
+theme_override_font_sizes/font_size = 20
+text = "✦"
+horizontal_alignment = 1
+vertical_alignment = 1
+mouse_filter = 2
+
+[node name="Content" type="VBoxContainer" parent="Viewer/Frame"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 34.0
+offset_top = 48.0
+offset_right = -34.0
+offset_bottom = -22.0
+theme_override_constants/separation = 10
+mouse_filter = 2
+
+[node name="Image" type="TextureRect" parent="Viewer/Frame/Content"]
+custom_minimum_size = Vector2(0, 160)
+layout_mode = 2
+size_flags_vertical = 3
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+
+[node name="PageText" type="Label" parent="Viewer/Frame/Content"]
+custom_minimum_size = Vector2(0, 58)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.84, 0.67, 1)
+theme_override_font_sizes/font_size = 17
+autowrap_mode = 2
+mouse_filter = 2
+
+[node name="Previous" type="Button" parent="Viewer/Frame"]
+offset_left = 4.0
+offset_top = 128.0
+offset_right = 44.0
+offset_bottom = 174.0
+flat = true
+theme_override_colors/font_color = Color(1, 0.82, 0.58, 1)
+theme_override_font_sizes/font_size = 30
+text = "‹"
+
+[node name="Next" type="Button" parent="Viewer/Frame"]
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -44.0
+offset_top = 128.0
+offset_right = -4.0
+offset_bottom = 174.0
+flat = true
+theme_override_colors/font_color = Color(1, 0.82, 0.58, 1)
+theme_override_font_sizes/font_size = 30
+text = "›"
+
+[node name="Counter" type="Label" parent="Viewer/Frame"]
+anchor_right = 1.0
+offset_top = 8.0
+offset_bottom = 32.0
+theme_override_colors/font_color = Color(1, 0.78, 0.5, 1)
+horizontal_alignment = 1
+mouse_filter = 2
+
+[node name="Close" type="Button" parent="Viewer/Frame"]
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -42.0
+offset_top = 8.0
+offset_right = -8.0
+offset_bottom = 42.0
+flat = true
+theme_override_colors/font_color = Color(1, 0.82, 0.58, 1)
+text = "×"

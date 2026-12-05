@@ -1,0 +1,43 @@
+[gd_scene format=4 uid="uid://7wwpe5noydka"]
+
+[ext_resource type="Script" uid="uid://baxkv7canrvwn" path="res://scripts/levels/room_level.gd" id="1_level"]
+[ext_resource type="Shader" uid="uid://bt6n5p7o82jfr" path="res://resources/shaders/room_shadow_lighting.gdshader" id="2_7xsdh"]
+[ext_resource type="Script" uid="uid://bv6rex0sxymht" path="res://scripts/lighting/room_shadow_lighting.gd" id="2_receiver"]
+[ext_resource type="Texture2D" uid="uid://b6s5nv2p1hbto" path="res://assets/sprites/characters/oliver/casual/sanity_100/Oliver_Spritesheet.png" id="3_cr0rn"]
+[ext_resource type="PackedScene" uid="uid://bh8a6roeymeog" path="res://scenes/player/oliver.tscn" id="3_oliver"]
+[ext_resource type="PackedScene" uid="uid://bxrdwq7itltmi" path="res://scenes/player/anna.tscn" id="4_anna"]
+[ext_resource type="Texture2D" uid="uid://4fqlm2xm6wor" path="res://assets/sprites/characters/anna/gipsy/Anna_Spritesheet.png" id="4_f6cvp"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_hhnpc"]
+shader = ExtResource("2_7xsdh")
+shader_parameter/source_count = 0
+shader_parameter/source_positions = PackedVector4Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/source_shadow_offsets = PackedVector2Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/source_properties = PackedVector4Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/source_energies = PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/receive_furniture_shadows = false
+shader_parameter/caster_count = 2
+shader_parameter/caster_atlas_a = ExtResource("3_cr0rn")
+shader_parameter/caster_atlas_b = ExtResource("4_f6cvp")
+shader_parameter/caster_poses = PackedVector4Array(0, 0, 207.36, 246, 0, 0, 189.44, 288)
+shader_parameter/caster_regions = PackedVector4Array(128, 1440, 128, 146, 128, 1440, 128, 146)
+
+[node name="RoomLevel" type="Node2D" unique_id=1193972981]
+y_sort_enabled = true
+script = ExtResource("1_level")
+light_positions = PackedVector2Array()
+
+[node name="Background" type="Sprite2D" parent="." unique_id=1979414162]
+process_priority = 100
+z_index = -3
+material = SubResource("ShaderMaterial_hhnpc")
+script = ExtResource("2_receiver")
+
+[node name="Ambient" type="CanvasModulate" parent="." unique_id=1559626466]
+color = Color(0.2159017, 0.21590173, 0.2159017, 1)
+
+[node name="Oliver" parent="." unique_id=1657657662 instance=ExtResource("3_oliver")]
+
+[node name="Anna" parent="." unique_id=641112456 instance=ExtResource("4_anna")]
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1947430642]

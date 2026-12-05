@@ -1,0 +1,66 @@
+{
+  "cell_size_px": [
+    128,
+    360
+  ],
+  "pivot_px": [
+    64,
+    246
+  ],
+  "sheet_size_px": [
+    2048,
+    1800
+  ],
+  "columns": 16,
+  "fps": 12.5,
+  "frame_ms": 80,
+  "nominal_height_px": 132,
+  "filter": "nearest",
+  "root_motion": false,
+  "camera": {
+    "projection": "orthographic",
+    "elevation_degrees": 58
+  },
+  "animations": {
+    "right": {
+      "row": 0,
+      "frames": 16,
+      "loop": true,
+      "eye_overlays": true
+    },
+    "left": {
+      "row": 1,
+      "frames": 16,
+      "loop": true,
+      "eye_overlays": true
+    },
+    "front": {
+      "row": 2,
+      "frames": 16,
+      "loop": true,
+      "eye_overlays": true
+    },
+    "back": {
+      "row": 3,
+      "frames": 16,
+      "loop": true,
+      "eye_overlays": false
+    },
+    "idle": {
+      "row": 4,
+      "frames": 16,
+      "loop": true,
+      "eye_overlays": true
+    }
+  },
+  "textures": {
+    "body": "Oliver_Spritesheet.png",
+    "eyes_open": "Oliver_Olhos_Abertos.png",
+    "eyes_closed": "Oliver_Olhos_Fechados.png"
+  },
+  "eye_overlays": {
+    "blend": "over",
+    "use_same_row_and_frame": true,
+    "suggested_closed_ms": 160
+  }
+}

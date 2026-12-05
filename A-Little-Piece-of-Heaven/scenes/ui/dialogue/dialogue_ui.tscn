@@ -1,0 +1,62 @@
+[gd_scene format=3 uid="uid://dkxi8lmtuglo7"]
+
+[ext_resource type="Script" uid="uid://bdxl2iugd6ngx" path="res://scenes/ui/dialogue/dialogue_ui.gd" id="1_g1f53"]
+[ext_resource type="Texture2D" uid="uid://cq2vd0css1s4k" path="res://assets/ui/dialogue/oliver_dialogue.png" id="1_nt1cf"]
+[ext_resource type="FontFile" uid="uid://c62fbpii8gue6" path="res://assets/fonts/CrimsonText-Regular.ttf" id="2_ehkd2"]
+
+[node name="DialogueUI" type="CanvasLayer" unique_id=1670835641]
+layer = 10
+script = ExtResource("1_g1f53")
+
+[node name="DialogueContainer" type="Control" parent="." unique_id=918788901]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="DialogueBox" type="TextureRect" parent="DialogueContainer" unique_id=1384972000]
+layout_mode = 0
+offset_left = 240.0
+offset_top = 610.0
+offset_right = 2160.0
+offset_bottom = 1250.0
+scale = Vector2(0.75, 0.75)
+texture = ExtResource("1_nt1cf")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="DialogueText" type="RichTextLabel" parent="DialogueContainer/DialogueBox" unique_id=1354997926]
+layout_mode = 0
+offset_left = 365.0
+offset_top = 260.0
+offset_right = 1765.0
+offset_bottom = 430.0
+theme_override_colors/default_color = Color(0.9490196, 0.8745098, 0.76862746, 1)
+theme_override_fonts/normal_font = ExtResource("2_ehkd2")
+theme_override_font_sizes/normal_font_size = 44
+text = "Ela já deveria ter chegado... 
+Será que perdeu a noção da hora de novo?"
+scroll_active = false
+
+[node name="ContinueIndicator" type="Label" parent="DialogueContainer/DialogueBox" unique_id=1258630804]
+layout_mode = 0
+offset_left = 1750.0
+offset_top = 375.0
+offset_right = 1790.0
+offset_bottom = 425.0
+theme_override_colors/font_color = Color(0.8666667, 0.72156864, 0.5411765, 1)
+theme_override_font_sizes/font_size = 36
+text = "▼"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ChoicesContainer" type="VBoxContainer" parent="DialogueContainer" unique_id=1818030791]
+visible = false
+layout_mode = 0
+offset_left = 460.0
+offset_top = 360.0
+offset_right = 1460.0
+offset_bottom = 360.0
+theme_override_constants/separation = 12
